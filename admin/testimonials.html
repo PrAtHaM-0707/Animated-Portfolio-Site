@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Testimonials | Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+    <div class="admin-container">
+        <div class="sidebar-overlay" id="sidebar-overlay"></div>
+        
+        <!-- Sidebar -->
+        <aside class="admin-sidebar" id="admin-sidebar">
+            <div class="sidebar-header">
+                <a href="../index.html" class="sidebar-logo">
+                    <div class="sidebar-logo-icon">✦</div>
+                    <div class="sidebar-logo-text">
+                        <h2>Portfolio</h2>
+                        <p>Admin Panel</p>
+                    </div>
+                </a>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Main Menu</div>
+                    <ul>
+                        <li class="nav-item"><a href="dashboard.html"><span class="nav-item-icon">📊</span><span>Dashboard</span></a></li>
+                        <li class="nav-item"><a href="profile.html"><span class="nav-item-icon">👤</span><span>Profile</span></a></li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Content</div>
+                    <ul>
+                        <li class="nav-item"><a href="projects.html"><span class="nav-item-icon">📂</span><span>Projects</span></a></li>
+                        <li class="nav-item"><a href="skills.html"><span class="nav-item-icon">🎯</span><span>Skills</span></a></li>
+                        <li class="nav-item"><a href="experience.html"><span class="nav-item-icon">💼</span><span>Experience</span></a></li>
+                        <li class="nav-item"><a href="services.html"><span class="nav-item-icon">🛠️</span><span>Services</span></a></li>
+                        <li class="nav-item"><a href="testimonials.html" class="active"><span class="nav-item-icon">⭐</span><span>Testimonials</span></a></li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Communication</div>
+                    <ul>
+                        <li class="nav-item"><a href="messages.html"><span class="nav-item-icon">💬</span><span>Messages</span><span class="nav-item-badge" id="unread-badge">0</span></a></li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Site</div>
+                    <ul>
+                        <li class="nav-item"><a href="site-settings.html"><span class="nav-item-icon">🌐</span><span>Site Settings</span></a></li>
+                        <li class="nav-item"><a href="themes.html"><span class="nav-item-icon">🎨</span><span>Themes</span></a></li>
+                        <li class="nav-item"><a href="seo.html"><span class="nav-item-icon">🔍</span><span>SEO</span></a></li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">System</div>
+                    <ul>
+                        <li class="nav-item"><a href="settings.html"><span class="nav-item-icon">⚙️</span><span>Settings</span></a></li>
+                        <li class="nav-item"><a href="backup.html"><span class="nav-item-icon">💾</span><span>Backup</span></a></li>
+                    </ul>
+                </div>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop" alt="Admin" class="sidebar-user-avatar">
+                    <div class="sidebar-user-info">
+                        <h4>Admin User</h4>
+                        <p>Administrator</p>
+                    </div>
+                </div>
+                <div class="sidebar-footer-links">
+                    <a href="../index.html">🌐 View Site</a>
+                    <a href="index.html" class="logout" onclick="sessionStorage.removeItem('admin_logged_in')">🚪 Logout</a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <div class="admin-header">
+                <div class="admin-header-left">
+                    <h1>Testimonials</h1>
+                    <p>Manage client testimonials and reviews</p>
+                </div>
+                <div class="header-actions">
+                    <button class="header-btn mobile-menu-btn" id="mobile-menu-btn">☰</button>
+                    <button class="btn btn-primary" onclick="openTestimonialModal()">+ Add Testimonial</button>
+                </div>
+            </div>
+
+            <!-- Testimonials Grid -->
+            <div class="content-card">
+                <div class="content-card-header">
+                    <h2><span>⭐</span> All Testimonials</h2>
+                </div>
+                <div class="content-card-body">
+                    <div class="testimonials-grid" id="testimonials-grid">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Testimonial Modal -->
+    <div class="modal-overlay" id="testimonial-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2><span>⭐</span> <span id="testimonial-modal-title">Add Testimonial</span></h2>
+                <button class="modal-close" onclick="closeModal('testimonial-modal')">&times;</button>
+            </div>
+            <form id="testimonial-form">
+                <input type="hidden" id="testimonial-id">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Client Name *</label>
+                        <input type="text" id="testimonial-name" required placeholder="John Smith">
+                    </div>
+                    <div class="form-group">
+                        <label>Role/Company *</label>
+                        <input type="text" id="testimonial-role" required placeholder="CEO, TechCorp">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Client Photo URL</label>
+                    <input type="url" id="testimonial-image" placeholder="https://example.com/photo.jpg">
+                </div>
+                <div class="form-group">
+                    <label>Testimonial Text *</label>
+                    <textarea id="testimonial-text" required placeholder="What did they say about you?"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Rating</label>
+                    <select id="testimonial-rating">
+                        <option value="5">⭐⭐⭐⭐⭐ (5 Stars)</option>
+                        <option value="4">⭐⭐⭐⭐ (4 Stars)</option>
+                        <option value="3">⭐⭐⭐ (3 Stars)</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('testimonial-modal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Testimonial</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast-container"></div>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/admin.js"></script>
+    <script>
+        function loadTestimonials() {
+            const testimonials = PortfolioData.getTestimonials();
+            const html = testimonials.map(t => `
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <img src="${t.image || 'https://via.placeholder.com/60'}" alt="${t.name}" class="testimonial-avatar">
+                        <div>
+                            <h3>${t.name}</h3>
+                            <p>${t.role}</p>
+                        </div>
+                    </div>
+                    <div class="testimonial-rating">${'⭐'.repeat(t.rating || 5)}</div>
+                    <p class="testimonial-text">"${t.text}"</p>
+                    <div class="testimonial-actions">
+                        <button class="btn-edit" onclick="editTestimonial(${t.id})">✏️ Edit</button>
+                        <button class="btn-delete" onclick="deleteTestimonial(${t.id})">🗑️ Delete</button>
+                    </div>
+                </div>
+            `).join('');
+            document.getElementById('testimonials-grid').innerHTML = html || '<div class="empty-state" style="grid-column: 1/-1;"><p>No testimonials added yet</p></div>';
+        }
+
+        function openTestimonialModal() {
+            document.getElementById('testimonial-form').reset();
+            document.getElementById('testimonial-id').value = '';
+            document.getElementById('testimonial-modal-title').textContent = 'Add Testimonial';
+            openModal('testimonial-modal');
+        }
+
+        function editTestimonial(id) {
+            const t = PortfolioData.getTestimonials().find(t => t.id === id);
+            if (!t) return;
+            document.getElementById('testimonial-id').value = t.id;
+            document.getElementById('testimonial-name').value = t.name;
+            document.getElementById('testimonial-role').value = t.role;
+            document.getElementById('testimonial-image').value = t.image || '';
+            document.getElementById('testimonial-text').value = t.text;
+            document.getElementById('testimonial-rating').value = t.rating || 5;
+            document.getElementById('testimonial-modal-title').textContent = 'Edit Testimonial';
+            openModal('testimonial-modal');
+        }
+
+        function deleteTestimonial(id) {
+            protectedDelete(() => {
+                let testimonials = PortfolioData.getTestimonials().filter(t => t.id !== id);
+                PortfolioData.setData('testimonials', testimonials);
+                loadTestimonials();
+            }, 'testimonial');
+        }
+
+        document.getElementById('testimonial-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const id = document.getElementById('testimonial-id').value;
+            
+            const testimonial = {
+                id: id ? parseInt(id) : Date.now(),
+                name: document.getElementById('testimonial-name').value,
+                role: document.getElementById('testimonial-role').value,
+                image: document.getElementById('testimonial-image').value,
+                text: document.getElementById('testimonial-text').value,
+                rating: parseInt(document.getElementById('testimonial-rating').value)
+            };
+            
+            protectedSave(() => {
+                let testimonials = PortfolioData.getTestimonials();
+                if (id) {
+                    const index = testimonials.findIndex(t => t.id === parseInt(id));
+                    if (index !== -1) testimonials[index] = testimonial;
+                } else {
+                    testimonials.push(testimonial);
+                }
+                PortfolioData.setData('testimonials', testimonials);
+                closeModal('testimonial-modal');
+                loadTestimonials();
+            }, 'Testimonial saved!');
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadTestimonials();
+            document.getElementById('unread-badge').textContent = PortfolioData.getStats().unreadMessages;
+        });
+    </script>
+    <style>
+        .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 25px; }
+        .testimonial-card { background: var(--bg-dark); border-radius: 20px; padding: 30px; border: var(--border-glass); transition: all 0.3s ease; }
+        .testimonial-card:hover { transform: translateY(-5px); border-color: rgba(var(--primary-rgb), 0.3); }
+        .testimonial-header { display: flex; align-items: center; gap: 15px; margin-bottom: 15px; }
+        .testimonial-avatar { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 3px solid var(--primary); }
+        .testimonial-header h3 { margin-bottom: 3px; }
+        .testimonial-header p { color: var(--primary); font-size: 0.9rem; }
+        .testimonial-rating { margin-bottom: 15px; }
+        .testimonial-text { color: var(--text-secondary); line-height: 1.8; font-style: italic; }
+        .testimonial-actions { display: flex; gap: 10px; margin-top: 20px; padding-top: 20px; border-top: var(--border-glass); }
+        .testimonial-actions button { flex: 1; padding: 10px; border: none; border-radius: 10px; cursor: pointer; font-size: 0.9rem; transition: all 0.3s ease; }
+    </style>
+</body>
+</html>

@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar Overlay for Mobile -->
+        <div class="sidebar-overlay" id="sidebar-overlay"></div>
+        
+        <!-- Sidebar -->
+        <aside class="admin-sidebar" id="admin-sidebar">
+            <div class="sidebar-header">
+                <a href="../index.html" class="sidebar-logo">
+                    <div class="sidebar-logo-icon">✦</div>
+                    <div class="sidebar-logo-text">
+                        <h2>Portfolio</h2>
+                        <p>Admin Panel</p>
+                    </div>
+                </a>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Main Menu</div>
+                    <ul>
+                        <li class="nav-item">
+                            <a href="dashboard.html" class="active">
+                                <span class="nav-item-icon">📊</span>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="profile.html">
+                                <span class="nav-item-icon">👤</span>
+                                <span>Profile</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="nav-section">
+                    <div class="nav-section-title">Content</div>
+                    <ul>
+                        <li class="nav-item">
+                            <a href="projects.html">
+                                <span class="nav-item-icon">📂</span>
+                                <span>Projects</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="skills.html">
+                                <span class="nav-item-icon">🎯</span>
+                                <span>Skills</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="experience.html">
+                                <span class="nav-item-icon">💼</span>
+                                <span>Experience</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="services.html">
+                                <span class="nav-item-icon">🛠️</span>
+                                <span>Services</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="testimonials.html">
+                                <span class="nav-item-icon">⭐</span>
+                                <span>Testimonials</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="nav-section">
+                    <div class="nav-section-title">Communication</div>
+                    <ul>
+                        <li class="nav-item">
+                            <a href="messages.html">
+                                <span class="nav-item-icon">💬</span>
+                                <span>Messages</span>
+                                <span class="nav-item-badge" id="unread-badge">0</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="nav-section">
+                    <div class="nav-section-title">Site</div>
+                    <ul>
+                        <li class="nav-item">
+                            <a href="site-settings.html">
+                                <span class="nav-item-icon">🌐</span>
+                                <span>Site Settings</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="themes.html">
+                                <span class="nav-item-icon">🎨</span>
+                                <span>Themes</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="seo.html">
+                                <span class="nav-item-icon">🔍</span>
+                                <span>SEO</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">System</div>
+                    <ul>
+                        <li class="nav-item">
+                            <a href="settings.html">
+                                <span class="nav-item-icon">⚙️</span>
+                                <span>Settings</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="backup.html">
+                                <span class="nav-item-icon">💾</span>
+                                <span>Backup</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop" alt="Admin" class="sidebar-user-avatar" id="admin-avatar">
+                    <div class="sidebar-user-info">
+                        <h4 id="admin-name">Admin User</h4>
+                        <p>Administrator</p>
+                    </div>
+                </div>
+                <div class="sidebar-footer-links">
+                    <a href="../index.html">🌐 View Site</a>
+                    <a href="index.html" class="logout" onclick="sessionStorage.removeItem('admin_logged_in')">🚪 Logout</a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <div class="admin-header">
+                <div class="admin-header-left">
+                    <h1>Dashboard</h1>
+                    <p>Welcome back! Here's what's happening with your portfolio.</p>
+                </div>
+                <div class="header-actions">
+                    <button class="header-btn mobile-menu-btn" id="mobile-menu-btn">☰</button>
+                    <div class="header-search">
+                        <span class="header-search-icon">🔍</span>
+                        <input type="text" placeholder="Search...">
+                    </div>
+                    <button class="header-btn" id="notification-btn">
+                        🔔
+                        <span class="badge" id="notification-count">0</span>
+                    </button>
+                    <a href="../index.html" class="btn btn-primary btn-sm">View Portfolio</a>
+                </div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-card-info">
+                        <h3 id="stat-projects">0</h3>
+                        <p>Total Projects</p>
+                        <span class="stat-card-trend up">↑ Active</span>
+                    </div>
+                    <div class="stat-card-icon">📂</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-info">
+                        <h3 id="stat-skills">0</h3>
+                        <p>Skills</p>
+                        <span class="stat-card-trend up">↑ Growing</span>
+                    </div>
+                    <div class="stat-card-icon">🎯</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-info">
+                        <h3 id="stat-messages">0</h3>
+                        <p>Messages</p>
+                        <span class="stat-card-trend up" id="unread-trend">0 unread</span>
+                    </div>
+                    <div class="stat-card-icon">💬</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-info">
+                        <h3 id="stat-experience">0</h3>
+                        <p>Years Experience</p>
+                        <span class="stat-card-trend up">Professional</span>
+                    </div>
+                    <div class="stat-card-icon">💼</div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="content-card">
+                <div class="content-card-header">
+                    <h2><span>⚡</span> Quick Actions</h2>
+                </div>
+                <div class="content-card-body">
+                    <div class="quick-actions">
+                        <a href="projects.html" class="quick-action-btn">
+                            <span>➕</span>
+                            <span>Add Project</span>
+                        </a>
+                        <a href="skills.html" class="quick-action-btn">
+                            <span>🎯</span>
+                            <span>Add Skill</span>
+                        </a>
+                        <a href="messages.html" class="quick-action-btn">
+                            <span>📧</span>
+                            <span>View Messages</span>
+                        </a>
+                        <a href="profile.html" class="quick-action-btn">
+                            <span>👤</span>
+                            <span>Edit Profile</span>
+                        </a>
+                        <a href="settings.html" class="quick-action-btn">
+                            <span>⚙️</span>
+                            <span>Settings</span>
+                        </a>
+                        <a href="backup.html" class="quick-action-btn">
+                            <span>💾</span>
+                            <span>Backup Data</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Projects & Messages -->
+            <div class="dashboard-grid" style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 25px;">
+                <!-- Recent Projects -->
+                <div class="content-card">
+                    <div class="content-card-header">
+                        <h2><span>📂</span> Recent Projects</h2>
+                        <a href="projects.html" class="btn btn-secondary btn-sm">View All</a>
+                    </div>
+                    <div class="content-card-body" style="padding: 0;">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Project</th>
+                                    <th>Category</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recent-projects">
+                                <!-- Loaded dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Recent Messages -->
+                <div class="content-card">
+                    <div class="content-card-header">
+                        <h2><span>💬</span> Recent Messages</h2>
+                        <a href="messages.html" class="btn btn-secondary btn-sm">View All</a>
+                    </div>
+                    <div class="content-card-body">
+                        <div class="message-list" id="recent-messages">
+                            <!-- Loaded dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="toast-container"></div>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/admin.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Load stats
+            const stats = PortfolioData.getStats();
+            document.getElementById('stat-projects').textContent = stats.totalProjects;
+            document.getElementById('stat-skills').textContent = stats.totalSkills;
+            document.getElementById('stat-messages').textContent = stats.totalMessages;
+            document.getElementById('stat-experience').textContent = '5+';
+            document.getElementById('unread-badge').textContent = stats.unreadMessages;
+            document.getElementById('notification-count').textContent = stats.unreadMessages;
+            document.getElementById('unread-trend').textContent = stats.unreadMessages + ' unread';
+
+            // Load profile info
+            const profile = PortfolioData.getProfile();
+            document.getElementById('admin-name').textContent = profile.name;
+            document.getElementById('admin-avatar').src = profile.image;
+
+            // Load recent projects
+            const projects = PortfolioData.getProjects().slice(0, 5);
+            const projectsHTML = projects.map(p => `
+                <tr>
+                    <td>
+                        <div class="table-item">
+                            <img src="${p.image}" alt="${p.title}" class="table-item-image">
+                            <div class="table-item-info">
+                                <h4>${p.title}</h4>
+                                <p>${p.tags.slice(0, 2).join(', ')}</p>
+                            </div>
+                        </div>
+                    </td>
+                    <td>${p.category}</td>
+                    <td><span class="status-badge status-${p.status}">${p.status}</span></td>
+                </tr>
+            `).join('');
+            document.getElementById('recent-projects').innerHTML = projectsHTML || '<tr><td colspan="3" style="text-align:center;color:var(--text-muted);padding:30px;">No projects yet</td></tr>';
+
+            // Load recent messages
+            const messages = PortfolioData.getMessages().slice(0, 3);
+            const messagesHTML = messages.map(m => `
+                <div class="message-card ${m.read ? '' : 'unread'}">
+                    <div class="message-header">
+                        <div class="message-sender">
+                            <div class="message-avatar">${m.name.charAt(0).toUpperCase()}</div>
+                            <div class="message-sender-info">
+                                <h4>${m.name}</h4>
+                                <p>${m.email}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="message-preview">${m.message.substring(0, 80)}...</p>
+                </div>
+            `).join('');
+            document.getElementById('recent-messages').innerHTML = messagesHTML || '<div class="empty-state"><p>No messages yet</p></div>';
+        });
+    </script>
+</body>
+</html>

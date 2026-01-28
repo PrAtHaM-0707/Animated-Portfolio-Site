@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backup | Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+    <div class="admin-container">
+        <div class="sidebar-overlay" id="sidebar-overlay"></div>
+        
+        <!-- Sidebar -->
+        <aside class="admin-sidebar" id="admin-sidebar">
+            <div class="sidebar-header">
+                <a href="../index.html" class="sidebar-logo">
+                    <div class="sidebar-logo-icon">✦</div>
+                    <div class="sidebar-logo-text">
+                        <h2>Portfolio</h2>
+                        <p>Admin Panel</p>
+                    </div>
+                </a>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Main Menu</div>
+                    <ul>
+                        <li class="nav-item"><a href="dashboard.html"><span class="nav-item-icon">📊</span><span>Dashboard</span></a></li>
+                        <li class="nav-item"><a href="profile.html"><span class="nav-item-icon">👤</span><span>Profile</span></a></li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Content</div>
+                    <ul>
+                        <li class="nav-item"><a href="projects.html"><span class="nav-item-icon">📂</span><span>Projects</span></a></li>
+                        <li class="nav-item"><a href="skills.html"><span class="nav-item-icon">🎯</span><span>Skills</span></a></li>
+                        <li class="nav-item"><a href="experience.html"><span class="nav-item-icon">💼</span><span>Experience</span></a></li>
+                        <li class="nav-item"><a href="services.html"><span class="nav-item-icon">🛠️</span><span>Services</span></a></li>
+                        <li class="nav-item"><a href="testimonials.html"><span class="nav-item-icon">⭐</span><span>Testimonials</span></a></li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Communication</div>
+                    <ul>
+                        <li class="nav-item"><a href="messages.html"><span class="nav-item-icon">💬</span><span>Messages</span><span class="nav-item-badge" id="unread-badge">0</span></a></li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Site</div>
+                    <ul>
+                        <li class="nav-item"><a href="site-settings.html"><span class="nav-item-icon">🌐</span><span>Site Settings</span></a></li>
+                        <li class="nav-item"><a href="themes.html"><span class="nav-item-icon">🎨</span><span>Themes</span></a></li>
+                        <li class="nav-item"><a href="seo.html"><span class="nav-item-icon">🔍</span><span>SEO</span></a></li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">System</div>
+                    <ul>
+                        <li class="nav-item"><a href="settings.html"><span class="nav-item-icon">⚙️</span><span>Settings</span></a></li>
+                        <li class="nav-item"><a href="backup.html" class="active"><span class="nav-item-icon">💾</span><span>Backup</span></a></li>
+                    </ul>
+                </div>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop" alt="Admin" class="sidebar-user-avatar">
+                    <div class="sidebar-user-info">
+                        <h4>Admin User</h4>
+                        <p>Administrator</p>
+                    </div>
+                </div>
+                <div class="sidebar-footer-links">
+                    <a href="../index.html">🌐 View Site</a>
+                    <a href="index.html" class="logout" onclick="sessionStorage.removeItem('admin_logged_in')">🚪 Logout</a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <div class="admin-header">
+                <div class="admin-header-left">
+                    <h1>Backup & Restore</h1>
+                    <p>Export and import your portfolio data</p>
+                </div>
+                <div class="header-actions">
+                    <button class="header-btn mobile-menu-btn" id="mobile-menu-btn">☰</button>
+                </div>
+            </div>
+
+            <!-- Export Section -->
+            <div class="content-card">
+                <div class="content-card-header">
+                    <h2><span>📤</span> Export Data</h2>
+                </div>
+                <div class="content-card-body">
+                    <p style="color: var(--text-secondary); margin-bottom: 25px;">
+                        Download a complete backup of all your portfolio data including profile, projects, skills, messages, and settings.
+                    </p>
+                    <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                        <button class="btn btn-primary" onclick="exportData()">
+                            💾 Export All Data
+                        </button>
+                        <button class="btn btn-secondary" onclick="exportProjects()">
+                            📂 Export Projects Only
+                        </button>
+                        <button class="btn btn-secondary" onclick="exportMessages()">
+                            💬 Export Messages Only
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Import Section -->
+            <div class="content-card">
+                <div class="content-card-header">
+                    <h2><span>📥</span> Import Data</h2>
+                </div>
+                <div class="content-card-body">
+                    <p style="color: var(--text-secondary); margin-bottom: 25px;">
+                        Restore your portfolio from a previously exported backup file. This will replace all current data.
+                    </p>
+                    <div class="file-upload" onclick="document.getElementById('import-file').click()">
+                        <div class="file-upload-icon">📁</div>
+                        <p>Click to select backup file or drag and drop</p>
+                        <span>Supports .json files</span>
+                        <input type="file" id="import-file" accept=".json" onchange="handleImport(event)">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data Overview -->
+            <div class="content-card">
+                <div class="content-card-header">
+                    <h2><span>📊</span> Data Overview</h2>
+                </div>
+                <div class="content-card-body">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+                        <div style="background: var(--bg-dark); padding: 25px; border-radius: 12px; text-align: center;">
+                            <h3 style="font-size: 2rem; color: var(--primary); margin-bottom: 5px;" id="data-projects">0</h3>
+                            <p style="color: var(--text-secondary);">Projects</p>
+                        </div>
+                        <div style="background: var(--bg-dark); padding: 25px; border-radius: 12px; text-align: center;">
+                            <h3 style="font-size: 2rem; color: var(--primary); margin-bottom: 5px;" id="data-skills">0</h3>
+                            <p style="color: var(--text-secondary);">Skills</p>
+                        </div>
+                        <div style="background: var(--bg-dark); padding: 25px; border-radius: 12px; text-align: center;">
+                            <h3 style="font-size: 2rem; color: var(--primary); margin-bottom: 5px;" id="data-messages">0</h3>
+                            <p style="color: var(--text-secondary);">Messages</p>
+                        </div>
+                        <div style="background: var(--bg-dark); padding: 25px; border-radius: 12px; text-align: center;">
+                            <h3 style="font-size: 2rem; color: var(--primary); margin-bottom: 5px;" id="data-size">0 KB</h3>
+                            <p style="color: var(--text-secondary);">Storage Used</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reset Section -->
+            <div class="content-card" style="border: 2px solid rgba(239, 68, 68, 0.3);">
+                <div class="content-card-header">
+                    <h2 style="color: #ef4444;"><span>⚠️</span> Danger Zone</h2>
+                </div>
+                <div class="content-card-body">
+                    <p style="color: var(--text-secondary); margin-bottom: 20px;">
+                        Reset all data to defaults. This action cannot be undone. Make sure to export your data first!
+                    </p>
+                    <button class="btn btn-danger" onclick="resetAllData()">
+                        🗑️ Reset All Data
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="toast-container"></div>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/admin.js"></script>
+    <script>
+        function loadDataStats() {
+            const stats = PortfolioData.getStats();
+            document.getElementById('data-projects').textContent = stats.totalProjects;
+            document.getElementById('data-skills').textContent = stats.totalSkills;
+            document.getElementById('data-messages').textContent = stats.totalMessages;
+            document.getElementById('unread-badge').textContent = stats.unreadMessages;
+            
+            // Calculate storage size
+            let totalSize = 0;
+            for (let key in localStorage) {
+                if (key.startsWith('portfolio_')) {
+                    totalSize += localStorage[key].length * 2; // UTF-16 = 2 bytes per char
+                }
+            }
+            document.getElementById('data-size').textContent = (totalSize / 1024).toFixed(2) + ' KB';
+        }
+
+        function exportData() {
+            const data = PortfolioData.exportData();
+            downloadFile(data, 'portfolio-backup-' + getDateString() + '.json');
+            showToast('Data exported successfully!', 'success');
+        }
+
+        function exportProjects() {
+            const projects = JSON.stringify(PortfolioData.getProjects(), null, 2);
+            downloadFile(projects, 'portfolio-projects-' + getDateString() + '.json');
+            showToast('Projects exported successfully!', 'success');
+        }
+
+        function exportMessages() {
+            const messages = JSON.stringify(PortfolioData.getMessages(), null, 2);
+            downloadFile(messages, 'portfolio-messages-' + getDateString() + '.json');
+            showToast('Messages exported successfully!', 'success');
+        }
+
+        function downloadFile(content, filename) {
+            const blob = new Blob([content], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function handleImport(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const success = PortfolioData.importData(e.target.result);
+                    if (success) {
+                        showToast('Data imported successfully!', 'success');
+                        setTimeout(() => location.reload(), 1500);
+                    } else {
+                        showToast('Failed to import data!', 'error');
+                    }
+                } catch (err) {
+                    showToast('Invalid backup file!', 'error');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function resetAllData() {
+            if (confirm('Are you sure you want to reset ALL data? This cannot be undone!')) {
+                if (confirm('Last chance! Have you exported your backup?')) {
+                    PortfolioData.resetToDefaults();
+                    showToast('All data has been reset!', 'success');
+                    setTimeout(() => location.reload(), 1500);
+                }
+            }
+        }
+
+        function getDateString() {
+            const now = new Date();
+            return now.getFullYear() + '-' + 
+                   String(now.getMonth() + 1).padStart(2, '0') + '-' + 
+                   String(now.getDate()).padStart(2, '0');
+        }
+
+        document.addEventListener('DOMContentLoaded', loadDataStats);
+    </script>
+</body>
+</html>

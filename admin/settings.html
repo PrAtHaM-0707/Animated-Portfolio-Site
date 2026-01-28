@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+    <div class="admin-container">
+        <div class="sidebar-overlay" id="sidebar-overlay"></div>
+        
+        <!-- Sidebar -->
+        <aside class="admin-sidebar" id="admin-sidebar">
+            <div class="sidebar-header">
+                <a href="../index.html" class="sidebar-logo">
+                    <div class="sidebar-logo-icon">✦</div>
+                    <div class="sidebar-logo-text">
+                        <h2>Portfolio</h2>
+                        <p>Admin Panel</p>
+                    </div>
+                </a>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Main Menu</div>
+                    <ul>
+                        <li class="nav-item"><a href="dashboard.html"><span class="nav-item-icon">📊</span><span>Dashboard</span></a></li>
+                        <li class="nav-item"><a href="profile.html"><span class="nav-item-icon">👤</span><span>Profile</span></a></li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Content</div>
+                    <ul>
+                        <li class="nav-item"><a href="projects.html"><span class="nav-item-icon">📂</span><span>Projects</span></a></li>
+                        <li class="nav-item"><a href="skills.html"><span class="nav-item-icon">🎯</span><span>Skills</span></a></li>
+                        <li class="nav-item"><a href="experience.html"><span class="nav-item-icon">💼</span><span>Experience</span></a></li>
+                        <li class="nav-item"><a href="services.html"><span class="nav-item-icon">🛠️</span><span>Services</span></a></li>
+                        <li class="nav-item"><a href="testimonials.html"><span class="nav-item-icon">⭐</span><span>Testimonials</span></a></li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Communication</div>
+                    <ul>
+                        <li class="nav-item"><a href="messages.html"><span class="nav-item-icon">💬</span><span>Messages</span><span class="nav-item-badge" id="unread-badge">0</span></a></li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Site</div>
+                    <ul>
+                        <li class="nav-item"><a href="site-settings.html"><span class="nav-item-icon">🌐</span><span>Site Settings</span></a></li>
+                        <li class="nav-item"><a href="themes.html"><span class="nav-item-icon">🎨</span><span>Themes</span></a></li>
+                        <li class="nav-item"><a href="seo.html"><span class="nav-item-icon">🔍</span><span>SEO</span></a></li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">System</div>
+                    <ul>
+                        <li class="nav-item"><a href="settings.html" class="active"><span class="nav-item-icon">⚙️</span><span>Settings</span></a></li>
+                        <li class="nav-item"><a href="backup.html"><span class="nav-item-icon">💾</span><span>Backup</span></a></li>
+                    </ul>
+                </div>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop" alt="Admin" class="sidebar-user-avatar">
+                    <div class="sidebar-user-info">
+                        <h4>Admin User</h4>
+                        <p>Administrator</p>
+                    </div>
+                </div>
+                <div class="sidebar-footer-links">
+                    <a href="../index.html">🌐 View Site</a>
+                    <a href="index.html" class="logout" onclick="sessionStorage.removeItem('admin_logged_in')">🚪 Logout</a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <div class="admin-header">
+                <div class="admin-header-left">
+                    <h1>Settings</h1>
+                    <p>Configure your portfolio settings and preferences</p>
+                </div>
+                <div class="header-actions">
+                    <button class="header-btn mobile-menu-btn" id="mobile-menu-btn">☰</button>
+                </div>
+            </div>
+
+            <!-- Site Settings -->
+            <div class="content-card">
+                <div class="content-card-header">
+                    <h2><span>🌐</span> Site Settings</h2>
+                </div>
+                <div class="content-card-body">
+                    <form id="site-settings-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Site Name</label>
+                                <input type="text" id="site-name" placeholder="My Portfolio">
+                            </div>
+                            <div class="form-group">
+                                <label>Site Tagline</label>
+                                <input type="text" id="site-tagline" placeholder="Creative Developer">
+                            </div>
+                        </div>
+                        
+                        <h4 style="margin: 25px 0 15px; color: var(--text-secondary); font-size: 0.9rem;">Display Options</h4>
+                        
+                        <div class="toggle-row">
+                            <div class="toggle-row-info">
+                                <h4>Random Theme on Load</h4>
+                                <p>Automatically change theme color when page reloads</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="random-theme">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="toggle-row">
+                            <div class="toggle-row-info">
+                                <h4>Particle Background</h4>
+                                <p>Show animated particles in the background</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="particles-enabled" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="toggle-row">
+                            <div class="toggle-row-info">
+                                <h4>Page Animations</h4>
+                                <p>Enable scroll and hover animations</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="animations-enabled" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="toggle-row">
+                            <div class="toggle-row-info">
+                                <h4>Show Theme Switcher</h4>
+                                <p>Display theme switcher for visitors</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="theme-switcher-visible" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="form-actions" style="justify-content: flex-start;">
+                            <button type="submit" class="btn btn-primary">Save Settings</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Security Settings -->
+            <div class="content-card">
+                <div class="content-card-header">
+                    <h2><span>🔐</span> Security Settings</h2>
+                </div>
+                <div class="content-card-body">
+                    <form id="security-form">
+                        <div class="form-grid">
+                            <div class="form-group full-width">
+                                <label>Admin Email</label>
+                                <input type="email" id="admin-email" placeholder="admin@portfolio.com">
+                            </div>
+                            <div class="form-group full-width">
+                                <label>Current Password</label>
+                                <input type="password" id="current-password" placeholder="Enter current password">
+                            </div>
+                            <div class="form-group">
+                                <label>New Password</label>
+                                <input type="password" id="new-password" placeholder="Enter new password">
+                            </div>
+                            <div class="form-group">
+                                <label>Confirm New Password</label>
+                                <input type="password" id="confirm-password" placeholder="Confirm new password">
+                            </div>
+                        </div>
+                        <div class="form-actions" style="justify-content: flex-start;">
+                            <button type="submit" class="btn btn-primary">Update Security</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- SEO Settings -->
+            <div class="content-card">
+                <div class="content-card-header">
+                    <h2><span>🔍</span> SEO Settings</h2>
+                </div>
+                <div class="content-card-body">
+                    <form id="seo-form">
+                        <div class="form-group">
+                            <label>Meta Title</label>
+                            <input type="text" id="meta-title" placeholder="Portfolio | Creative Developer">
+                        </div>
+                        <div class="form-group">
+                            <label>Meta Description</label>
+                            <textarea id="meta-description" placeholder="A brief description of your portfolio for search engines..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Meta Keywords</label>
+                            <input type="text" id="meta-keywords" placeholder="developer, portfolio, web design, etc.">
+                        </div>
+                        <div class="form-actions" style="justify-content: flex-start;">
+                            <button type="submit" class="btn btn-primary">Save SEO Settings</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Danger Zone -->
+            <div class="content-card" style="border: 2px solid rgba(239, 68, 68, 0.3);">
+                <div class="content-card-header">
+                    <h2 style="color: #ef4444;"><span>⚠️</span> Danger Zone</h2>
+                </div>
+                <div class="content-card-body">
+                    <p style="color: var(--text-secondary); margin-bottom: 20px;">These actions are irreversible. Please proceed with caution.</p>
+                    <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                        <button class="btn btn-danger" onclick="clearAllMessages()">Clear All Messages</button>
+                        <button class="btn btn-danger" onclick="resetAllData()">Reset All Data</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="toast-container"></div>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/admin.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Load current settings
+            const settings = PortfolioData.getSettings();
+            const admin = PortfolioData.getAdmin();
+            
+            document.getElementById('site-name').value = settings.siteName || '';
+            document.getElementById('site-tagline').value = settings.siteTagline || '';
+            document.getElementById('random-theme').checked = settings.randomTheme || false;
+            document.getElementById('particles-enabled').checked = settings.particlesEnabled !== false;
+            document.getElementById('animations-enabled').checked = settings.animationsEnabled !== false;
+            document.getElementById('theme-switcher-visible').checked = settings.themeSwitcherVisible !== false;
+            document.getElementById('admin-email').value = admin.email || '';
+            document.getElementById('meta-title').value = settings.metaTitle || '';
+            document.getElementById('meta-description').value = settings.metaDescription || '';
+            document.getElementById('meta-keywords').value = settings.metaKeywords || '';
+            
+            document.getElementById('unread-badge').textContent = PortfolioData.getStats().unreadMessages;
+        });
+
+        // Site Settings Form
+        document.getElementById('site-settings-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            protectedSave(() => {
+                const settings = PortfolioData.getSettings();
+                settings.siteName = document.getElementById('site-name').value;
+                settings.siteTagline = document.getElementById('site-tagline').value;
+                settings.randomTheme = document.getElementById('random-theme').checked;
+                settings.particlesEnabled = document.getElementById('particles-enabled').checked;
+                settings.animationsEnabled = document.getElementById('animations-enabled').checked;
+                settings.themeSwitcherVisible = document.getElementById('theme-switcher-visible').checked;
+                
+                PortfolioData.updateSettings(settings);
+            }, 'Settings saved successfully!');
+        });
+
+        // Security Form
+        document.getElementById('security-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const admin = PortfolioData.getAdmin();
+            const currentPass = document.getElementById('current-password').value;
+            const newPass = document.getElementById('new-password').value;
+            const confirmPass = document.getElementById('confirm-password').value;
+            const newEmail = document.getElementById('admin-email').value;
+            
+            // Validate first
+            if (currentPass && newPass) {
+                if (currentPass !== admin.password) {
+                    showToast('Current password is incorrect!', 'error');
+                    return;
+                }
+                if (newPass !== confirmPass) {
+                    showToast('Passwords do not match!', 'error');
+                    return;
+                }
+                if (newPass.length < 6) {
+                    showToast('Password must be at least 6 characters!', 'error');
+                    return;
+                }
+            }
+            
+            protectedSave(() => {
+                // Update email
+                if (newEmail && newEmail !== admin.email) {
+                    admin.email = newEmail;
+                }
+                
+                // Update password
+                if (currentPass && newPass) {
+                    admin.password = newPass;
+                    document.getElementById('current-password').value = '';
+                    document.getElementById('new-password').value = '';
+                    document.getElementById('confirm-password').value = '';
+                }
+                
+                PortfolioData.updateAdmin(admin);
+            }, 'Security settings updated successfully!');
+        });
+
+        // SEO Form
+        document.getElementById('seo-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            protectedSave(() => {
+                const settings = PortfolioData.getSettings();
+                settings.metaTitle = document.getElementById('meta-title').value;
+                settings.metaDescription = document.getElementById('meta-description').value;
+                settings.metaKeywords = document.getElementById('meta-keywords').value;
+                
+                PortfolioData.updateSettings(settings);
+            }, 'SEO settings saved!');
+        });
+
+        function clearAllMessages() {
+            if (confirm('Are you sure you want to delete all messages?')) {
+                protectedSave(() => {
+                    localStorage.setItem('portfolio_messages', JSON.stringify([]));
+                    document.getElementById('unread-badge').textContent = '0';
+                }, 'All messages cleared!');
+            }
+        }
+
+        function resetAllData() {
+            if (confirm('Are you sure you want to reset ALL data to defaults? This cannot be undone!')) {
+                if (confirm('This will delete all your projects, skills, messages, and settings. Continue?')) {
+                    protectedSave(() => {
+                        PortfolioData.resetToDefaults();
+                        setTimeout(() => location.reload(), 1500);
+                    }, 'All data has been reset!');
+                }
+            }
+        }
+    </script>
+</body>
+</html>

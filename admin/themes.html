@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Themes | Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/admin.css">
+    <style>
+        .theme-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .theme-card {
+            background: var(--bg-dark);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 3px solid transparent;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .theme-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+        .theme-card.active {
+            border-color: var(--primary);
+            box-shadow: 0 0 30px rgba(var(--primary-rgb), 0.3);
+        }
+        .theme-preview {
+            height: 120px;
+            position: relative;
+            overflow: hidden;
+        }
+        .theme-preview-gradient {
+            position: absolute;
+            inset: 0;
+        }
+        .theme-preview-orb {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            filter: blur(30px);
+            opacity: 0.6;
+        }
+        .theme-preview-orb:first-child {
+            top: -20px;
+            right: -20px;
+        }
+        .theme-preview-orb:last-child {
+            bottom: -20px;
+            left: -20px;
+        }
+        .theme-info {
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .theme-info h3 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+        .theme-info p {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+        .theme-colors {
+            display: flex;
+            gap: 5px;
+        }
+        .theme-color-dot {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <div class="sidebar-overlay" id="sidebar-overlay"></div>
+        
+        <!-- Sidebar -->
+        <aside class="admin-sidebar" id="admin-sidebar">
+            <div class="sidebar-header">
+                <a href="../index.html" class="sidebar-logo">
+                    <div class="sidebar-logo-icon">✦</div>
+                    <div class="sidebar-logo-text">
+                        <h2>Portfolio</h2>
+                        <p>Admin Panel</p>
+                    </div>
+                </a>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Main Menu</div>
+                    <ul>
+                        <li class="nav-item"><a href="dashboard.html"><span class="nav-item-icon">📊</span><span>Dashboard</span></a></li>
+                        <li class="nav-item"><a href="profile.html"><span class="nav-item-icon">👤</span><span>Profile</span></a></li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Content</div>
+                    <ul>
+                        <li class="nav-item"><a href="projects.html"><span class="nav-item-icon">📂</span><span>Projects</span></a></li>
+                        <li class="nav-item"><a href="skills.html"><span class="nav-item-icon">🎯</span><span>Skills</span></a></li>
+                        <li class="nav-item"><a href="experience.html"><span class="nav-item-icon">💼</span><span>Experience</span></a></li>
+                        <li class="nav-item"><a href="services.html"><span class="nav-item-icon">🛠️</span><span>Services</span></a></li>
+                        <li class="nav-item"><a href="testimonials.html"><span class="nav-item-icon">⭐</span><span>Testimonials</span></a></li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Communication</div>
+                    <ul>
+                        <li class="nav-item"><a href="messages.html"><span class="nav-item-icon">💬</span><span>Messages</span><span class="nav-item-badge" id="unread-badge">0</span></a></li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Site</div>
+                    <ul>
+                        <li class="nav-item"><a href="site-settings.html"><span class="nav-item-icon">🌐</span><span>Site Settings</span></a></li>
+                        <li class="nav-item"><a href="themes.html" class="active"><span class="nav-item-icon">🎨</span><span>Themes</span></a></li>
+                        <li class="nav-item"><a href="seo.html"><span class="nav-item-icon">🔍</span><span>SEO</span></a></li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">System</div>
+                    <ul>
+                        <li class="nav-item"><a href="settings.html"><span class="nav-item-icon">⚙️</span><span>Settings</span></a></li>
+                        <li class="nav-item"><a href="backup.html"><span class="nav-item-icon">💾</span><span>Backup</span></a></li>
+                    </ul>
+                </div>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop" alt="Admin" class="sidebar-user-avatar">
+                    <div class="sidebar-user-info">
+                        <h4>Admin User</h4>
+                        <p>Administrator</p>
+                    </div>
+                </div>
+                <div class="sidebar-footer-links">
+                    <a href="../index.html">🌐 View Site</a>
+                    <a href="index.html" class="logout" onclick="sessionStorage.removeItem('admin_logged_in')">🚪 Logout</a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <div class="admin-header">
+                <div class="admin-header-left">
+                    <h1>Themes</h1>
+                    <p>Customize your portfolio appearance</p>
+                </div>
+                <div class="header-actions">
+                    <button class="header-btn mobile-menu-btn" id="mobile-menu-btn">☰</button>
+                </div>
+            </div>
+
+            <!-- Current Theme -->
+            <div class="content-card" style="margin-bottom: 25px;">
+                <div class="content-card-body" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px;">
+                    <div>
+                        <h3 style="margin-bottom: 5px;">Current Theme: <span id="current-theme-name" style="color: var(--primary);">Default</span></h3>
+                        <p style="color: var(--text-secondary);">Click on any theme below to apply it</p>
+                    </div>
+                    <div class="toggle-row" style="margin: 0; padding: 15px 20px;">
+                        <div class="toggle-row-info" style="margin-right: 20px;">
+                            <h4>Random Theme on Load</h4>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="random-theme-toggle">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Theme Grid -->
+            <div class="content-card">
+                <div class="content-card-header">
+                    <h2><span>🎨</span> Available Themes</h2>
+                    <button class="btn btn-primary" onclick="openModal('custom-theme-modal')">+ Create Custom Theme</button>
+                </div>
+                <div class="content-card-body">
+                    <div class="theme-grid" id="theme-grid">
+                        <!-- Themes loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Custom Themes -->
+            <div class="content-card">
+                <div class="content-card-header">
+                    <h2><span>✨</span> Custom Themes</h2>
+                </div>
+                <div class="content-card-body">
+                    <div class="theme-grid" id="custom-theme-grid">
+                        <!-- Custom themes loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Custom Theme Modal -->
+    <div class="modal-overlay" id="custom-theme-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2><span>🎨</span> Create Custom Theme</h2>
+                <button class="modal-close" onclick="closeModal('custom-theme-modal')">&times;</button>
+            </div>
+            <form id="custom-theme-form">
+                <div class="form-group">
+                    <label>Theme Name *</label>
+                    <input type="text" id="theme-name" required placeholder="My Custom Theme">
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Primary Color *</label>
+                        <div style="display: flex; gap: 10px;">
+                            <input type="color" id="theme-primary" value="#6366f1" style="width: 60px; height: 45px; padding: 5px; border-radius: 10px; border: var(--border-glass); background: var(--bg-dark);">
+                            <input type="text" id="theme-primary-hex" value="#6366f1" placeholder="#6366f1" style="flex: 1;">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Secondary Color *</label>
+                        <div style="display: flex; gap: 10px;">
+                            <input type="color" id="theme-secondary" value="#ec4899" style="width: 60px; height: 45px; padding: 5px; border-radius: 10px; border: var(--border-glass); background: var(--bg-dark);">
+                            <input type="text" id="theme-secondary-hex" value="#ec4899" placeholder="#ec4899" style="flex: 1;">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Accent Color</label>
+                        <div style="display: flex; gap: 10px;">
+                            <input type="color" id="theme-accent" value="#06b6d4" style="width: 60px; height: 45px; padding: 5px; border-radius: 10px; border: var(--border-glass); background: var(--bg-dark);">
+                            <input type="text" id="theme-accent-hex" value="#06b6d4" placeholder="#06b6d4" style="flex: 1;">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Background Color</label>
+                        <div style="display: flex; gap: 10px;">
+                            <input type="color" id="theme-bg" value="#030014" style="width: 60px; height: 45px; padding: 5px; border-radius: 10px; border: var(--border-glass); background: var(--bg-dark);">
+                            <input type="text" id="theme-bg-hex" value="#030014" placeholder="#030014" style="flex: 1;">
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Preview</label>
+                    <div id="theme-preview-box" style="height: 100px; border-radius: 16px; position: relative; overflow: hidden; border: var(--border-glass);">
+                        <div id="preview-orb-1" style="position: absolute; width: 80px; height: 80px; border-radius: 50%; filter: blur(30px); opacity: 0.6; top: -20px; right: -20px;"></div>
+                        <div id="preview-orb-2" style="position: absolute; width: 80px; height: 80px; border-radius: 50%; filter: blur(30px); opacity: 0.6; bottom: -20px; left: -20px;"></div>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('custom-theme-modal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Theme</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast-container"></div>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/admin.js"></script>
+    <script>
+        const themes = [
+            {
+                id: 'default',
+                name: 'Cosmic Purple',
+                primary: '#6366f1',
+                secondary: '#ec4899',
+                bg: '#030014'
+            },
+            {
+                id: 'ocean',
+                name: 'Ocean Blue',
+                primary: '#0ea5e9',
+                secondary: '#06b6d4',
+                bg: '#020617'
+            },
+            {
+                id: 'sunset',
+                name: 'Sunset Orange',
+                primary: '#f97316',
+                secondary: '#ef4444',
+                bg: '#0c0403'
+            },
+            {
+                id: 'forest',
+                name: 'Forest Green',
+                primary: '#22c55e',
+                secondary: '#10b981',
+                bg: '#020c06'
+            },
+            {
+                id: 'purple',
+                name: 'Royal Purple',
+                primary: '#a855f7',
+                secondary: '#ec4899',
+                bg: '#0a0510'
+            },
+            {
+                id: 'neon',
+                name: 'Neon Dreams',
+                primary: '#00ff88',
+                secondary: '#ff00ff',
+                bg: '#000000'
+            },
+            {
+                id: 'gold',
+                name: 'Golden Hour',
+                primary: '#fbbf24',
+                secondary: '#f97316',
+                bg: '#0c0a04'
+            },
+            {
+                id: 'rose',
+                name: 'Rose Garden',
+                primary: '#f43f5e',
+                secondary: '#ec4899',
+                bg: '#0c0406'
+            }
+        ];
+
+        function loadThemes() {
+            const currentTheme = PortfolioData.getCurrentTheme();
+            const settings = PortfolioData.getSettings();
+            
+            document.getElementById('random-theme-toggle').checked = settings.randomTheme || false;
+            
+            const currentThemeData = themes.find(t => t.id === currentTheme) || themes[0];
+            document.getElementById('current-theme-name').textContent = currentThemeData.name;
+            
+            const html = themes.map(theme => `
+                <div class="theme-card ${theme.id === currentTheme ? 'active' : ''}" onclick="applyTheme('${theme.id}')">
+                    <div class="theme-preview" style="background: ${theme.bg};">
+                        <div class="theme-preview-orb" style="background: ${theme.primary};"></div>
+                        <div class="theme-preview-orb" style="background: ${theme.secondary};"></div>
+                    </div>
+                    <div class="theme-info">
+                        <div>
+                            <h3>${theme.name}</h3>
+                            <p>${theme.id === currentTheme ? '✓ Active' : 'Click to apply'}</p>
+                        </div>
+                        <div class="theme-colors">
+                            <div class="theme-color-dot" style="background: ${theme.primary};"></div>
+                            <div class="theme-color-dot" style="background: ${theme.secondary};"></div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            document.getElementById('theme-grid').innerHTML = html;
+        }
+
+        function applyTheme(themeId) {
+            protectedSave(() => {
+                PortfolioData.setTheme(themeId);
+                document.documentElement.setAttribute('data-theme', themeId);
+                loadThemes();
+            }, `Theme changed to ${themes.find(t => t.id === themeId)?.name || themeId}!`);
+        }
+
+        document.getElementById('random-theme-toggle').addEventListener('change', (e) => {
+            const isChecked = e.target.checked;
+            protectedSave(() => {
+                const settings = PortfolioData.getSettings();
+                settings.randomTheme = isChecked;
+                PortfolioData.updateSettings(settings);
+            }, isChecked ? 'Random theme enabled!' : 'Random theme disabled!');
+        });
+
+        function loadCustomThemes() {
+            const settings = PortfolioData.getSettings();
+            const customThemes = settings.customThemes || [];
+            
+            if (customThemes.length === 0) {
+                document.getElementById('custom-theme-grid').innerHTML = '<div class="empty-state" style="grid-column: 1/-1;"><p>No custom themes yet. Create one above!</p></div>';
+                return;
+            }
+            
+            const currentTheme = PortfolioData.getCurrentTheme();
+            const html = customThemes.map(theme => `
+                <div class="theme-card ${theme.id === currentTheme ? 'active' : ''}" onclick="applyCustomTheme('${theme.id}')">
+                    <div class="theme-preview" style="background: ${theme.bg};">
+                        <div class="theme-preview-orb" style="background: ${theme.primary};"></div>
+                        <div class="theme-preview-orb" style="background: ${theme.secondary};"></div>
+                    </div>
+                    <div class="theme-info">
+                        <div>
+                            <h3>${theme.name}</h3>
+                            <p>${theme.id === currentTheme ? '✓ Active' : 'Click to apply'}</p>
+                        </div>
+                        <div class="theme-colors">
+                            <div class="theme-color-dot" style="background: ${theme.primary};"></div>
+                            <div class="theme-color-dot" style="background: ${theme.secondary};"></div>
+                        </div>
+                    </div>
+                    <button class="delete-theme-btn" onclick="event.stopPropagation(); deleteCustomTheme('${theme.id}')">🗑️</button>
+                </div>
+            `).join('');
+            
+            document.getElementById('custom-theme-grid').innerHTML = html;
+        }
+
+        function applyCustomTheme(themeId) {
+            const settings = PortfolioData.getSettings();
+            const theme = (settings.customThemes || []).find(t => t.id === themeId);
+            if (!theme) return;
+            
+            // Apply CSS variables
+            document.documentElement.style.setProperty('--primary', theme.primary);
+            document.documentElement.style.setProperty('--secondary', theme.secondary);
+            document.documentElement.style.setProperty('--accent', theme.accent || theme.primary);
+            document.documentElement.style.setProperty('--bg-dark', theme.bg);
+            
+            PortfolioData.setTheme(themeId);
+            loadThemes();
+            loadCustomThemes();
+            showToast(`Theme changed to ${theme.name}!`, 'success');
+        }
+
+        function deleteCustomTheme(themeId) {
+            if (confirm('Delete this custom theme?')) {
+                const settings = PortfolioData.getSettings();
+                settings.customThemes = (settings.customThemes || []).filter(t => t.id !== themeId);
+                PortfolioData.updateSettings(settings);
+                loadCustomThemes();
+                showToast('Theme deleted!', 'success');
+            }
+        }
+
+        // Color picker sync
+        document.getElementById('theme-primary').addEventListener('input', (e) => {
+            document.getElementById('theme-primary-hex').value = e.target.value;
+            updateThemePreview();
+        });
+        document.getElementById('theme-primary-hex').addEventListener('input', (e) => {
+            document.getElementById('theme-primary').value = e.target.value;
+            updateThemePreview();
+        });
+        document.getElementById('theme-secondary').addEventListener('input', (e) => {
+            document.getElementById('theme-secondary-hex').value = e.target.value;
+            updateThemePreview();
+        });
+        document.getElementById('theme-secondary-hex').addEventListener('input', (e) => {
+            document.getElementById('theme-secondary').value = e.target.value;
+            updateThemePreview();
+        });
+        document.getElementById('theme-bg').addEventListener('input', (e) => {
+            document.getElementById('theme-bg-hex').value = e.target.value;
+            updateThemePreview();
+        });
+        document.getElementById('theme-bg-hex').addEventListener('input', (e) => {
+            document.getElementById('theme-bg').value = e.target.value;
+            updateThemePreview();
+        });
+
+        function updateThemePreview() {
+            const primary = document.getElementById('theme-primary').value;
+            const secondary = document.getElementById('theme-secondary').value;
+            const bg = document.getElementById('theme-bg').value;
+            
+            document.getElementById('theme-preview-box').style.background = bg;
+            document.getElementById('preview-orb-1').style.background = primary;
+            document.getElementById('preview-orb-2').style.background = secondary;
+        }
+
+        document.getElementById('custom-theme-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const theme = {
+                id: 'custom-' + Date.now(),
+                name: document.getElementById('theme-name').value,
+                primary: document.getElementById('theme-primary').value,
+                secondary: document.getElementById('theme-secondary').value,
+                accent: document.getElementById('theme-accent').value,
+                bg: document.getElementById('theme-bg').value
+            };
+            
+            const settings = PortfolioData.getSettings();
+            if (!settings.customThemes) settings.customThemes = [];
+            settings.customThemes.push(theme);
+            PortfolioData.updateSettings(settings);
+            
+            closeModal('custom-theme-modal');
+            document.getElementById('custom-theme-form').reset();
+            loadCustomThemes();
+            showToast('Custom theme created!', 'success');
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadThemes();
+            loadCustomThemes();
+            updateThemePreview();
+            document.getElementById('unread-badge').textContent = PortfolioData.getStats().unreadMessages;
+            
+            // Apply current theme to admin
+            const currentTheme = PortfolioData.getCurrentTheme();
+            document.documentElement.setAttribute('data-theme', currentTheme);
+        });
+    </script>
+    <style>
+        .theme-card { position: relative; }
+        .delete-theme-btn { position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; border-radius: 8px; border: none; background: rgba(239, 68, 68, 0.2); color: #ef4444; cursor: pointer; display: none; transition: all 0.3s ease; }
+        .theme-card:hover .delete-theme-btn { display: flex; align-items: center; justify-content: center; }
+        .delete-theme-btn:hover { background: #ef4444; color: white; }
+    </style>
+</body>
+</html>

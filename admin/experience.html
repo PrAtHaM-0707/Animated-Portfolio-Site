@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experience | Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+    <div class="admin-container">
+        <div class="sidebar-overlay" id="sidebar-overlay"></div>
+        
+        <!-- Sidebar -->
+        <aside class="admin-sidebar" id="admin-sidebar">
+            <div class="sidebar-header">
+                <a href="../index.html" class="sidebar-logo">
+                    <div class="sidebar-logo-icon">✦</div>
+                    <div class="sidebar-logo-text">
+                        <h2>Portfolio</h2>
+                        <p>Admin Panel</p>
+                    </div>
+                </a>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Main Menu</div>
+                    <ul>
+                        <li class="nav-item"><a href="dashboard.html"><span class="nav-item-icon">📊</span><span>Dashboard</span></a></li>
+                        <li class="nav-item"><a href="profile.html"><span class="nav-item-icon">👤</span><span>Profile</span></a></li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Content</div>
+                    <ul>
+                        <li class="nav-item"><a href="projects.html"><span class="nav-item-icon">📂</span><span>Projects</span></a></li>
+                        <li class="nav-item"><a href="skills.html"><span class="nav-item-icon">🎯</span><span>Skills</span></a></li>
+                        <li class="nav-item"><a href="experience.html" class="active"><span class="nav-item-icon">💼</span><span>Experience</span></a></li>
+                        <li class="nav-item"><a href="services.html"><span class="nav-item-icon">🛠️</span><span>Services</span></a></li>
+                        <li class="nav-item"><a href="testimonials.html"><span class="nav-item-icon">⭐</span><span>Testimonials</span></a></li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Communication</div>
+                    <ul>
+                        <li class="nav-item"><a href="messages.html"><span class="nav-item-icon">💬</span><span>Messages</span><span class="nav-item-badge" id="unread-badge">0</span></a></li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Site</div>
+                    <ul>
+                        <li class="nav-item"><a href="site-settings.html"><span class="nav-item-icon">🌐</span><span>Site Settings</span></a></li>
+                        <li class="nav-item"><a href="themes.html"><span class="nav-item-icon">🎨</span><span>Themes</span></a></li>
+                        <li class="nav-item"><a href="seo.html"><span class="nav-item-icon">🔍</span><span>SEO</span></a></li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">System</div>
+                    <ul>
+                        <li class="nav-item"><a href="settings.html"><span class="nav-item-icon">⚙️</span><span>Settings</span></a></li>
+                        <li class="nav-item"><a href="backup.html"><span class="nav-item-icon">💾</span><span>Backup</span></a></li>
+                    </ul>
+                </div>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop" alt="Admin" class="sidebar-user-avatar">
+                    <div class="sidebar-user-info">
+                        <h4>Admin User</h4>
+                        <p>Administrator</p>
+                    </div>
+                </div>
+                <div class="sidebar-footer-links">
+                    <a href="../index.html">🌐 View Site</a>
+                    <a href="index.html" class="logout" onclick="sessionStorage.removeItem('admin_logged_in')">🚪 Logout</a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <div class="admin-header">
+                <div class="admin-header-left">
+                    <h1>Experience</h1>
+                    <p>Manage your work experience and education</p>
+                </div>
+                <div class="header-actions">
+                    <button class="header-btn mobile-menu-btn" id="mobile-menu-btn">☰</button>
+                    <button class="btn btn-primary" onclick="openModal('experience-modal')">+ Add Experience</button>
+                    <button class="btn btn-secondary" onclick="openModal('education-modal')">+ Add Education</button>
+                </div>
+            </div>
+
+            <!-- Work Experience -->
+            <div class="content-card">
+                <div class="content-card-header">
+                    <h2><span>💼</span> Work Experience</h2>
+                </div>
+                <div class="content-card-body">
+                    <div id="experience-list" class="timeline-list">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Education -->
+            <div class="content-card">
+                <div class="content-card-header">
+                    <h2><span>🎓</span> Education</h2>
+                </div>
+                <div class="content-card-body">
+                    <div id="education-list" class="timeline-list">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Experience Modal -->
+    <div class="modal-overlay" id="experience-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2><span>💼</span> <span id="exp-modal-title">Add Experience</span></h2>
+                <button class="modal-close" onclick="closeModal('experience-modal')">&times;</button>
+            </div>
+            <form id="experience-form">
+                <input type="hidden" id="exp-id">
+                <div class="form-group">
+                    <label>Job Title *</label>
+                    <input type="text" id="exp-title" required placeholder="Senior Developer">
+                </div>
+                <div class="form-group">
+                    <label>Company *</label>
+                    <input type="text" id="exp-company" required placeholder="Tech Company Inc.">
+                </div>
+                <div class="form-group">
+                    <label>Period *</label>
+                    <input type="text" id="exp-period" required placeholder="2020 - Present">
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="exp-description" placeholder="Describe your responsibilities and achievements..."></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('experience-modal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Education Modal -->
+    <div class="modal-overlay" id="education-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2><span>🎓</span> <span id="edu-modal-title">Add Education</span></h2>
+                <button class="modal-close" onclick="closeModal('education-modal')">&times;</button>
+            </div>
+            <form id="education-form">
+                <input type="hidden" id="edu-id">
+                <div class="form-group">
+                    <label>Degree *</label>
+                    <input type="text" id="edu-degree" required placeholder="Bachelor's in Computer Science">
+                </div>
+                <div class="form-group">
+                    <label>School/University *</label>
+                    <input type="text" id="edu-school" required placeholder="MIT">
+                </div>
+                <div class="form-group">
+                    <label>Period *</label>
+                    <input type="text" id="edu-period" required placeholder="2016 - 2020">
+                </div>
+                <div class="form-group">
+                    <label>Description (Optional)</label>
+                    <textarea id="edu-description" placeholder="Additional details..."></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('education-modal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast-container"></div>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/admin.js"></script>
+    <script>
+        function loadExperience() {
+            const experience = PortfolioData.getExperience();
+            const html = experience.map(exp => `
+                <div class="timeline-item">
+                    <div class="timeline-icon">💼</div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <div>
+                                <h3>${exp.title}</h3>
+                                <h4>${exp.company}</h4>
+                                <span class="timeline-period">${exp.period}</span>
+                            </div>
+                            <div class="timeline-actions">
+                                <button class="btn-edit" onclick="editExperience(${exp.id})">✏️</button>
+                                <button class="btn-delete" onclick="deleteExperience(${exp.id})">🗑️</button>
+                            </div>
+                        </div>
+                        <p>${exp.description || ''}</p>
+                    </div>
+                </div>
+            `).join('');
+            document.getElementById('experience-list').innerHTML = html || '<div class="empty-state"><p>No experience added yet</p></div>';
+        }
+
+        function loadEducation() {
+            const education = PortfolioData.getEducation();
+            const html = education.map(edu => `
+                <div class="timeline-item">
+                    <div class="timeline-icon">🎓</div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <div>
+                                <h3>${edu.degree}</h3>
+                                <h4>${edu.school}</h4>
+                                <span class="timeline-period">${edu.period}</span>
+                            </div>
+                            <div class="timeline-actions">
+                                <button class="btn-edit" onclick="editEducation(${edu.id})">✏️</button>
+                                <button class="btn-delete" onclick="deleteEducation(${edu.id})">🗑️</button>
+                            </div>
+                        </div>
+                        <p>${edu.description || ''}</p>
+                    </div>
+                </div>
+            `).join('');
+            document.getElementById('education-list').innerHTML = html || '<div class="empty-state"><p>No education added yet</p></div>';
+        }
+
+        function editExperience(id) {
+            const exp = PortfolioData.getExperience().find(e => e.id === id);
+            if (!exp) return;
+            document.getElementById('exp-id').value = exp.id;
+            document.getElementById('exp-title').value = exp.title;
+            document.getElementById('exp-company').value = exp.company;
+            document.getElementById('exp-period').value = exp.period;
+            document.getElementById('exp-description').value = exp.description || '';
+            document.getElementById('exp-modal-title').textContent = 'Edit Experience';
+            openModal('experience-modal');
+        }
+
+        function deleteExperience(id) {
+            protectedDelete(() => {
+                let experience = PortfolioData.getExperience().filter(e => e.id !== id);
+                PortfolioData.setData('experience', experience);
+                loadExperience();
+            }, 'experience');
+        }
+
+        function editEducation(id) {
+            const edu = PortfolioData.getEducation().find(e => e.id === id);
+            if (!edu) return;
+            document.getElementById('edu-id').value = edu.id;
+            document.getElementById('edu-degree').value = edu.degree;
+            document.getElementById('edu-school').value = edu.school;
+            document.getElementById('edu-period').value = edu.period;
+            document.getElementById('edu-description').value = edu.description || '';
+            document.getElementById('edu-modal-title').textContent = 'Edit Education';
+            openModal('education-modal');
+        }
+
+        function deleteEducation(id) {
+            protectedDelete(() => {
+                let education = PortfolioData.getEducation().filter(e => e.id !== id);
+                PortfolioData.setData('education', education);
+                loadEducation();
+            }, 'education');
+        }
+
+        document.getElementById('experience-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const id = document.getElementById('exp-id').value;
+            const exp = {
+                id: id ? parseInt(id) : Date.now(),
+                title: document.getElementById('exp-title').value,
+                company: document.getElementById('exp-company').value,
+                period: document.getElementById('exp-period').value,
+                description: document.getElementById('exp-description').value
+            };
+            
+            protectedSave(() => {
+                let experience = PortfolioData.getExperience();
+                if (id) {
+                    const index = experience.findIndex(e => e.id === parseInt(id));
+                    if (index !== -1) experience[index] = exp;
+                } else {
+                    experience.unshift(exp);
+                }
+                PortfolioData.setData('experience', experience);
+                closeModal('experience-modal');
+                loadExperience();
+                document.getElementById('experience-form').reset();
+                document.getElementById('exp-id').value = '';
+            }, 'Experience saved!');
+        });
+
+        document.getElementById('education-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const id = document.getElementById('edu-id').value;
+            const edu = {
+                id: id ? parseInt(id) : Date.now(),
+                degree: document.getElementById('edu-degree').value,
+                school: document.getElementById('edu-school').value,
+                period: document.getElementById('edu-period').value,
+                description: document.getElementById('edu-description').value
+            };
+            
+            protectedSave(() => {
+                let education = PortfolioData.getEducation();
+                if (id) {
+                    const index = education.findIndex(e => e.id === parseInt(id));
+                    if (index !== -1) education[index] = edu;
+                } else {
+                    education.unshift(edu);
+                }
+                PortfolioData.setData('education', education);
+                closeModal('education-modal');
+                loadEducation();
+                document.getElementById('education-form').reset();
+                document.getElementById('edu-id').value = '';
+            }, 'Education saved!');
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadExperience();
+            loadEducation();
+            document.getElementById('unread-badge').textContent = PortfolioData.getStats().unreadMessages;
+        });
+    </script>
+    <style>
+        .timeline-list { display: flex; flex-direction: column; gap: 20px; }
+        .timeline-item { display: flex; gap: 20px; background: var(--bg-dark); border-radius: 16px; padding: 25px; border: var(--border-glass); }
+        .timeline-icon { width: 50px; height: 50px; background: var(--gradient); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0; }
+        .timeline-content { flex: 1; }
+        .timeline-content h3 { font-size: 1.2rem; margin-bottom: 5px; }
+        .timeline-content h4 { color: var(--primary); margin-bottom: 8px; }
+        .timeline-period { display: inline-block; padding: 5px 12px; background: rgba(var(--primary-rgb), 0.15); border-radius: 20px; font-size: 0.85rem; color: var(--primary); }
+        .timeline-content p { color: var(--text-secondary); margin-top: 15px; line-height: 1.7; }
+        .timeline-header { display: flex; justify-content: space-between; align-items: flex-start; }
+        .timeline-actions { display: flex; gap: 8px; }
+        .timeline-actions button { width: 36px; height: 36px; border: none; border-radius: 10px; cursor: pointer; font-size: 1rem; transition: all 0.3s ease; }
+    </style>
+</body>
+</html>

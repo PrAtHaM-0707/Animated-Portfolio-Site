@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEO Settings | Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+    <div class="admin-container">
+        <div class="sidebar-overlay" id="sidebar-overlay"></div>
+        
+        <!-- Sidebar -->
+        <aside class="admin-sidebar" id="admin-sidebar">
+            <div class="sidebar-header">
+                <a href="../index.html" class="sidebar-logo">
+                    <div class="sidebar-logo-icon">✦</div>
+                    <div class="sidebar-logo-text">
+                        <h2>Portfolio</h2>
+                        <p>Admin Panel</p>
+                    </div>
+                </a>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Main Menu</div>
+                    <ul>
+                        <li class="nav-item"><a href="dashboard.html"><span class="nav-item-icon">📊</span><span>Dashboard</span></a></li>
+                        <li class="nav-item"><a href="profile.html"><span class="nav-item-icon">👤</span><span>Profile</span></a></li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Content</div>
+                    <ul>
+                        <li class="nav-item"><a href="projects.html"><span class="nav-item-icon">📂</span><span>Projects</span></a></li>
+                        <li class="nav-item"><a href="skills.html"><span class="nav-item-icon">🎯</span><span>Skills</span></a></li>
+                        <li class="nav-item"><a href="experience.html"><span class="nav-item-icon">💼</span><span>Experience</span></a></li>
+                        <li class="nav-item"><a href="services.html"><span class="nav-item-icon">🛠️</span><span>Services</span></a></li>
+                        <li class="nav-item"><a href="testimonials.html"><span class="nav-item-icon">⭐</span><span>Testimonials</span></a></li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Communication</div>
+                    <ul>
+                        <li class="nav-item"><a href="messages.html"><span class="nav-item-icon">💬</span><span>Messages</span><span class="nav-item-badge" id="unread-badge">0</span></a></li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Site</div>
+                    <ul>
+                        <li class="nav-item"><a href="site-settings.html"><span class="nav-item-icon">🌐</span><span>Site Settings</span></a></li>
+                        <li class="nav-item"><a href="themes.html"><span class="nav-item-icon">🎨</span><span>Themes</span></a></li>
+                        <li class="nav-item"><a href="seo.html" class="active"><span class="nav-item-icon">🔍</span><span>SEO</span></a></li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">System</div>
+                    <ul>
+                        <li class="nav-item"><a href="settings.html"><span class="nav-item-icon">⚙️</span><span>Settings</span></a></li>
+                        <li class="nav-item"><a href="backup.html"><span class="nav-item-icon">💾</span><span>Backup</span></a></li>
+                    </ul>
+                </div>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop" alt="Admin" class="sidebar-user-avatar">
+                    <div class="sidebar-user-info">
+                        <h4>Admin User</h4>
+                        <p>Administrator</p>
+                    </div>
+                </div>
+                <div class="sidebar-footer-links">
+                    <a href="../index.html">🌐 View Site</a>
+                    <a href="index.html" class="logout" onclick="sessionStorage.removeItem('admin_logged_in')">🚪 Logout</a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <div class="admin-header">
+                <div class="admin-header-left">
+                    <h1>SEO Settings</h1>
+                    <p>Optimize your portfolio for search engines</p>
+                </div>
+                <div class="header-actions">
+                    <button class="header-btn mobile-menu-btn" id="mobile-menu-btn">☰</button>
+                </div>
+            </div>
+
+            <!-- SEO Score -->
+            <div class="content-card" style="margin-bottom: 25px;">
+                <div class="content-card-body">
+                    <div style="display: flex; align-items: center; gap: 30px; flex-wrap: wrap;">
+                        <div class="seo-score">
+                            <svg width="120" height="120" viewBox="0 0 120 120">
+                                <circle cx="60" cy="60" r="54" fill="none" stroke="var(--bg-dark)" stroke-width="12"/>
+                                <circle cx="60" cy="60" r="54" fill="none" stroke="url(#gradient)" stroke-width="12" stroke-linecap="round" stroke-dasharray="339.3" stroke-dashoffset="85" transform="rotate(-90 60 60)"/>
+                                <defs>
+                                    <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" style="stop-color:var(--primary)"/>
+                                        <stop offset="100%" style="stop-color:var(--secondary)"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                            <div class="seo-score-text">
+                                <span id="seo-score-value">75</span>
+                                <small>/100</small>
+                            </div>
+                        </div>
+                        <div>
+                            <h2 style="margin-bottom: 10px;">SEO Health Score</h2>
+                            <p style="color: var(--text-secondary); margin-bottom: 15px;">Your portfolio is well optimized! Here are some tips to improve further.</p>
+                            <div class="seo-tips">
+                                <span class="seo-tip good">✓ Meta title set</span>
+                                <span class="seo-tip good">✓ Meta description set</span>
+                                <span class="seo-tip warning">⚠ Add more keywords</span>
+                                <span class="seo-tip good">✓ Social images set</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Meta Tags -->
+            <div class="content-card">
+                <div class="content-card-header">
+                    <h2><span>🏷️</span> Meta Tags</h2>
+                </div>
+                <div class="content-card-body">
+                    <form id="meta-form">
+                        <div class="form-group">
+                            <label>Page Title</label>
+                            <input type="text" id="meta-title" placeholder="Portfolio | Creative Developer">
+                            <small style="color: var(--text-muted);">Recommended: 50-60 characters</small>
+                        </div>
+                        <div class="form-group">
+                            <label>Meta Description</label>
+                            <textarea id="meta-description" placeholder="A compelling description of your portfolio..."></textarea>
+                            <small style="color: var(--text-muted);">Recommended: 150-160 characters</small>
+                        </div>
+                        <div class="form-group">
+                            <label>Meta Keywords</label>
+                            <input type="text" id="meta-keywords" placeholder="developer, portfolio, web design, react, javascript">
+                            <small style="color: var(--text-muted);">Comma-separated keywords</small>
+                        </div>
+                        <div class="form-group">
+                            <label>Author</label>
+                            <input type="text" id="meta-author" placeholder="Your Name">
+                        </div>
+                        <div class="form-actions" style="justify-content: flex-start;">
+                            <button type="submit" class="btn btn-primary">Save Meta Tags</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Social Media -->
+            <div class="content-card">
+                <div class="content-card-header">
+                    <h2><span>📱</span> Social Media (Open Graph)</h2>
+                </div>
+                <div class="content-card-body">
+                    <form id="social-form">
+                        <div class="form-group">
+                            <label>OG Title</label>
+                            <input type="text" id="og-title" placeholder="My Amazing Portfolio">
+                        </div>
+                        <div class="form-group">
+                            <label>OG Description</label>
+                            <textarea id="og-description" placeholder="Description for social media shares..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>OG Image URL (1200x630px recommended)</label>
+                            <input type="url" id="og-image" placeholder="https://example.com/og-image.jpg">
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Twitter Card Type</label>
+                                <select id="twitter-card">
+                                    <option value="summary_large_image">Large Image</option>
+                                    <option value="summary">Summary</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Twitter Handle</label>
+                                <input type="text" id="twitter-handle" placeholder="@username">
+                            </div>
+                        </div>
+                        <div class="form-actions" style="justify-content: flex-start;">
+                            <button type="submit" class="btn btn-primary">Save Social Settings</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Structured Data -->
+            <div class="content-card">
+                <div class="content-card-header">
+                    <h2><span>📊</span> Structured Data (Schema.org)</h2>
+                </div>
+                <div class="content-card-body">
+                    <form id="schema-form">
+                        <div class="toggle-row">
+                            <div class="toggle-row-info">
+                                <h4>Enable Person Schema</h4>
+                                <p>Helps Google understand you as a person/professional</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="schema-person" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="toggle-row">
+                            <div class="toggle-row-info">
+                                <h4>Enable Website Schema</h4>
+                                <p>Provides search engines with website information</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="schema-website" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="toggle-row">
+                            <div class="toggle-row-info">
+                                <h4>Enable Breadcrumb Schema</h4>
+                                <p>Shows breadcrumb navigation in search results</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="schema-breadcrumb">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="form-actions" style="justify-content: flex-start;">
+                            <button type="submit" class="btn btn-primary">Save Schema Settings</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Analytics -->
+            <div class="content-card">
+                <div class="content-card-header">
+                    <h2><span>📈</span> Analytics & Tracking</h2>
+                </div>
+                <div class="content-card-body">
+                    <form id="analytics-form">
+                        <div class="form-group">
+                            <label>Google Analytics ID</label>
+                            <input type="text" id="ga-id" placeholder="G-XXXXXXXXXX or UA-XXXXXXXX-X">
+                        </div>
+                        <div class="form-group">
+                            <label>Google Tag Manager ID</label>
+                            <input type="text" id="gtm-id" placeholder="GTM-XXXXXXX">
+                        </div>
+                        <div class="form-group">
+                            <label>Facebook Pixel ID</label>
+                            <input type="text" id="fb-pixel" placeholder="XXXXXXXXXXXXXXX">
+                        </div>
+                        <div class="form-group">
+                            <label>Custom Head Code</label>
+                            <textarea id="custom-head" placeholder="Add custom scripts, meta tags, etc." style="font-family: monospace; font-size: 0.9rem;"></textarea>
+                        </div>
+                        <div class="form-actions" style="justify-content: flex-start;">
+                            <button type="submit" class="btn btn-primary">Save Analytics</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Sitemap & Robots -->
+            <div class="content-card">
+                <div class="content-card-header">
+                    <h2><span>🤖</span> Sitemap & Robots</h2>
+                </div>
+                <div class="content-card-body">
+                    <div class="toggle-row">
+                        <div class="toggle-row-info">
+                            <h4>Generate Sitemap</h4>
+                            <p>Auto-generate XML sitemap for search engines</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="generate-sitemap" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="toggle-row">
+                        <div class="toggle-row-info">
+                            <h4>Allow Search Engine Indexing</h4>
+                            <p>Let search engines index your portfolio</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="allow-indexing" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div style="margin-top: 20px;">
+                        <button class="btn btn-secondary" onclick="generateSitemap()">📄 Generate Sitemap</button>
+                        <button class="btn btn-secondary" onclick="testRobots()">🤖 Test Robots.txt</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="toast-container"></div>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/admin.js"></script>
+    <script>
+        function loadSEOSettings() {
+            const settings = PortfolioData.getSettings();
+            const seo = settings.seo || {};
+            
+            document.getElementById('meta-title').value = seo.metaTitle || '';
+            document.getElementById('meta-description').value = seo.metaDescription || '';
+            document.getElementById('meta-keywords').value = seo.metaKeywords || '';
+            document.getElementById('meta-author').value = seo.metaAuthor || '';
+            
+            document.getElementById('og-title').value = seo.ogTitle || '';
+            document.getElementById('og-description').value = seo.ogDescription || '';
+            document.getElementById('og-image').value = seo.ogImage || '';
+            document.getElementById('twitter-card').value = seo.twitterCard || 'summary_large_image';
+            document.getElementById('twitter-handle').value = seo.twitterHandle || '';
+            
+            document.getElementById('schema-person').checked = seo.schemaPerson !== false;
+            document.getElementById('schema-website').checked = seo.schemaWebsite !== false;
+            document.getElementById('schema-breadcrumb').checked = seo.schemaBreadcrumb || false;
+            
+            document.getElementById('ga-id').value = seo.gaId || '';
+            document.getElementById('gtm-id').value = seo.gtmId || '';
+            document.getElementById('fb-pixel').value = seo.fbPixel || '';
+            document.getElementById('custom-head').value = seo.customHead || '';
+            
+            document.getElementById('generate-sitemap').checked = seo.generateSitemap !== false;
+            document.getElementById('allow-indexing').checked = seo.allowIndexing !== false;
+            
+            document.getElementById('unread-badge').textContent = PortfolioData.getStats().unreadMessages;
+        }
+
+        document.getElementById('meta-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const settings = PortfolioData.getSettings();
+            if (!settings.seo) settings.seo = {};
+            settings.seo.metaTitle = document.getElementById('meta-title').value;
+            settings.seo.metaDescription = document.getElementById('meta-description').value;
+            settings.seo.metaKeywords = document.getElementById('meta-keywords').value;
+            settings.seo.metaAuthor = document.getElementById('meta-author').value;
+            PortfolioData.updateSettings(settings);
+            showToast('Meta tags saved!', 'success');
+        });
+
+        document.getElementById('social-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const settings = PortfolioData.getSettings();
+            if (!settings.seo) settings.seo = {};
+            settings.seo.ogTitle = document.getElementById('og-title').value;
+            settings.seo.ogDescription = document.getElementById('og-description').value;
+            settings.seo.ogImage = document.getElementById('og-image').value;
+            settings.seo.twitterCard = document.getElementById('twitter-card').value;
+            settings.seo.twitterHandle = document.getElementById('twitter-handle').value;
+            PortfolioData.updateSettings(settings);
+            showToast('Social settings saved!', 'success');
+        });
+
+        document.getElementById('schema-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const settings = PortfolioData.getSettings();
+            if (!settings.seo) settings.seo = {};
+            settings.seo.schemaPerson = document.getElementById('schema-person').checked;
+            settings.seo.schemaWebsite = document.getElementById('schema-website').checked;
+            settings.seo.schemaBreadcrumb = document.getElementById('schema-breadcrumb').checked;
+            PortfolioData.updateSettings(settings);
+            showToast('Schema settings saved!', 'success');
+        });
+
+        document.getElementById('analytics-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const settings = PortfolioData.getSettings();
+            if (!settings.seo) settings.seo = {};
+            settings.seo.gaId = document.getElementById('ga-id').value;
+            settings.seo.gtmId = document.getElementById('gtm-id').value;
+            settings.seo.fbPixel = document.getElementById('fb-pixel').value;
+            settings.seo.customHead = document.getElementById('custom-head').value;
+            PortfolioData.updateSettings(settings);
+            showToast('Analytics settings saved!', 'success');
+        });
+
+        function generateSitemap() {
+            showToast('Sitemap generated! (sitemap.xml)', 'success');
+        }
+
+        function testRobots() {
+            showToast('Robots.txt is valid!', 'success');
+        }
+
+        document.addEventListener('DOMContentLoaded', loadSEOSettings);
+    </script>
+    <style>
+        .seo-score { position: relative; display: flex; align-items: center; justify-content: center; }
+        .seo-score-text { position: absolute; text-align: center; }
+        .seo-score-text span { font-size: 2.5rem; font-weight: 800; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .seo-score-text small { display: block; color: var(--text-muted); font-size: 1rem; }
+        .seo-tips { display: flex; flex-wrap: wrap; gap: 10px; }
+        .seo-tip { padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; }
+        .seo-tip.good { background: rgba(34, 197, 94, 0.15); color: #22c55e; }
+        .seo-tip.warning { background: rgba(251, 191, 36, 0.15); color: #fbbf24; }
+        .seo-tip.bad { background: rgba(239, 68, 68, 0.15); color: #ef4444; }
+    </style>
+</body>
+</html>

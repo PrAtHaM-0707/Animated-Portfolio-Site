@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messages | Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+    <div class="admin-container">
+        <div class="sidebar-overlay" id="sidebar-overlay"></div>
+        
+        <!-- Sidebar -->
+        <aside class="admin-sidebar" id="admin-sidebar">
+            <div class="sidebar-header">
+                <a href="../index.html" class="sidebar-logo">
+                    <div class="sidebar-logo-icon">✦</div>
+                    <div class="sidebar-logo-text">
+                        <h2>Portfolio</h2>
+                        <p>Admin Panel</p>
+                    </div>
+                </a>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Main Menu</div>
+                    <ul>
+                        <li class="nav-item"><a href="dashboard.html"><span class="nav-item-icon">📊</span><span>Dashboard</span></a></li>
+                        <li class="nav-item"><a href="profile.html"><span class="nav-item-icon">👤</span><span>Profile</span></a></li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Content</div>
+                    <ul>
+                        <li class="nav-item"><a href="projects.html"><span class="nav-item-icon">📂</span><span>Projects</span></a></li>
+                        <li class="nav-item"><a href="skills.html"><span class="nav-item-icon">🎯</span><span>Skills</span></a></li>
+                        <li class="nav-item"><a href="experience.html"><span class="nav-item-icon">💼</span><span>Experience</span></a></li>
+                        <li class="nav-item"><a href="services.html"><span class="nav-item-icon">🛠️</span><span>Services</span></a></li>
+                        <li class="nav-item"><a href="testimonials.html"><span class="nav-item-icon">⭐</span><span>Testimonials</span></a></li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Communication</div>
+                    <ul>
+                        <li class="nav-item"><a href="messages.html" class="active"><span class="nav-item-icon">💬</span><span>Messages</span><span class="nav-item-badge" id="unread-badge">0</span></a></li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Site</div>
+                    <ul>
+                        <li class="nav-item"><a href="site-settings.html"><span class="nav-item-icon">🌐</span><span>Site Settings</span></a></li>
+                        <li class="nav-item"><a href="themes.html"><span class="nav-item-icon">🎨</span><span>Themes</span></a></li>
+                        <li class="nav-item"><a href="seo.html"><span class="nav-item-icon">🔍</span><span>SEO</span></a></li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">System</div>
+                    <ul>
+                        <li class="nav-item"><a href="settings.html"><span class="nav-item-icon">⚙️</span><span>Settings</span></a></li>
+                        <li class="nav-item"><a href="backup.html"><span class="nav-item-icon">💾</span><span>Backup</span></a></li>
+                    </ul>
+                </div>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop" alt="Admin" class="sidebar-user-avatar">
+                    <div class="sidebar-user-info">
+                        <h4>Admin User</h4>
+                        <p>Administrator</p>
+                    </div>
+                </div>
+                <div class="sidebar-footer-links">
+                    <a href="../index.html">🌐 View Site</a>
+                    <a href="index.html" class="logout" onclick="sessionStorage.removeItem('admin_logged_in')">🚪 Logout</a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <div class="admin-header">
+                <div class="admin-header-left">
+                    <h1>Messages</h1>
+                    <p>View and manage contact form submissions</p>
+                </div>
+                <div class="header-actions">
+                    <button class="header-btn mobile-menu-btn" id="mobile-menu-btn">☰</button>
+                    <button class="btn btn-secondary" onclick="markAllRead()">Mark All Read</button>
+                    <button class="btn btn-danger" onclick="clearAllMessages()">Clear All</button>
+                </div>
+            </div>
+
+            <!-- Stats - Clickable -->
+            <div class="stats-grid">
+                <div class="stat-card clickable-stat active" onclick="filterMessages('all')" id="stat-all">
+                    <div class="stat-card-info">
+                        <h3 id="total-messages">0</h3>
+                        <p>Total Messages</p>
+                    </div>
+                    <div class="stat-card-icon">💬</div>
+                </div>
+                <div class="stat-card clickable-stat" onclick="filterMessages('unread')" id="stat-unread">
+                    <div class="stat-card-info">
+                        <h3 id="unread-messages">0</h3>
+                        <p>Unread</p>
+                    </div>
+                    <div class="stat-card-icon">📩</div>
+                </div>
+                <div class="stat-card clickable-stat" onclick="filterMessages('read')" id="stat-read">
+                    <div class="stat-card-info">
+                        <h3 id="read-messages">0</h3>
+                        <p>Read</p>
+                    </div>
+                    <div class="stat-card-icon">✅</div>
+                </div>
+            </div>
+
+            <!-- Messages List -->
+            <div class="content-card">
+                <div class="content-card-header">
+                    <h2><span>💬</span> All Messages</h2>
+                    <select id="filter-status" class="filter-select">
+                        <option value="all">All Messages</option>
+                        <option value="unread">Unread</option>
+                        <option value="read">Read</option>
+                    </select>
+                </div>
+                <div class="content-card-body">
+                    <div class="message-list" id="messages-container">
+                        <!-- Messages loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Message View Modal -->
+    <div class="modal-overlay" id="message-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2><span>💬</span> Message Details</h2>
+                <button class="modal-close" onclick="closeModal('message-modal')">&times;</button>
+            </div>
+            <div id="message-content">
+                <!-- Message content loaded dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container"></div>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/admin.js"></script>
+    <script>
+        let allMessages = [];
+
+        function loadMessages(filter = 'all') {
+            allMessages = PortfolioData.getMessages();
+            let messages = allMessages;
+            
+            if (filter === 'unread') {
+                messages = messages.filter(m => !m.read);
+            } else if (filter === 'read') {
+                messages = messages.filter(m => m.read);
+            }
+            
+            const unread = allMessages.filter(m => !m.read).length;
+            const read = allMessages.filter(m => m.read).length;
+            
+            document.getElementById('total-messages').textContent = allMessages.length;
+            document.getElementById('unread-messages').textContent = unread;
+            document.getElementById('read-messages').textContent = read;
+            document.getElementById('unread-badge').textContent = unread;
+            
+            if (messages.length === 0) {
+                document.getElementById('messages-container').innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📭</div>
+                        <h3>No messages yet</h3>
+                        <p>Messages from your contact form will appear here</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            const html = messages.map(m => `
+                <div class="message-card ${m.read ? '' : 'unread'}" onclick="viewMessage(${m.id})">
+                    <div class="message-header">
+                        <div class="message-sender">
+                            <div class="message-avatar">${m.name.charAt(0).toUpperCase()}</div>
+                            <div class="message-sender-info">
+                                <h4>${m.name}</h4>
+                                <p>${m.email}</p>
+                            </div>
+                        </div>
+                        <span class="message-time">${formatDate(m.date)}</span>
+                    </div>
+                    <p class="message-subject">${m.subject || 'No Subject'}</p>
+                    <p class="message-preview">${m.message.substring(0, 120)}${m.message.length > 120 ? '...' : ''}</p>
+                    <div class="message-actions" onclick="event.stopPropagation()">
+                        <button class="btn btn-secondary btn-sm" onclick="replyMessage('${m.email}')">↩️ Reply</button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteMessage(${m.id})">🗑️ Delete</button>
+                    </div>
+                </div>
+            `).join('');
+            
+            document.getElementById('messages-container').innerHTML = html;
+        }
+
+        function viewMessage(id) {
+            const message = allMessages.find(m => m.id === id);
+            if (!message) return;
+            
+            PortfolioData.markMessageRead(id);
+            loadMessages(document.getElementById('filter-status').value);
+            
+            const html = `
+                <div style="margin-bottom: 25px;">
+                    <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+                        <div class="message-avatar" style="width: 50px; height: 50px; font-size: 1.3rem;">${message.name.charAt(0).toUpperCase()}</div>
+                        <div>
+                            <h3 style="margin-bottom: 3px;">${message.name}</h3>
+                            <p style="color: var(--text-secondary);">${message.email}</p>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 20px; color: var(--text-secondary); font-size: 0.9rem;">
+                        <span>📅 ${formatDate(message.date)}</span>
+                        <span>📌 ${message.subject || 'No Subject'}</span>
+                    </div>
+                </div>
+                <div style="background: var(--bg-dark); padding: 25px; border-radius: 12px; margin-bottom: 25px;">
+                    <p style="line-height: 1.8; white-space: pre-wrap;">${message.message}</p>
+                </div>
+                <div style="display: flex; gap: 15px;">
+                    <a href="mailto:${message.email}?subject=Re: ${message.subject || 'Your Message'}" class="btn btn-primary">↩️ Reply via Email</a>
+                    <button class="btn btn-danger" onclick="deleteMessage(${message.id}); closeModal('message-modal');">🗑️ Delete</button>
+                </div>
+            `;
+            
+            document.getElementById('message-content').innerHTML = html;
+            openModal('message-modal');
+        }
+
+        function replyMessage(email) {
+            window.location.href = `mailto:${email}`;
+        }
+
+        function deleteMessage(id) {
+            protectedDelete(() => {
+                PortfolioData.deleteMessage(id);
+                loadMessages(document.getElementById('filter-status').value);
+            }, 'message');
+        }
+
+        function markAllRead() {
+            protectedSave(() => {
+                allMessages.forEach(m => {
+                    PortfolioData.markMessageRead(m.id);
+                });
+                loadMessages();
+            }, 'All messages marked as read!');
+        }
+
+        function clearAllMessages() {
+            if (confirm('Are you sure you want to delete all messages?')) {
+                protectedSave(() => {
+                    localStorage.setItem('portfolio_messages', JSON.stringify([]));
+                    loadMessages();
+                }, 'All messages cleared!');
+            }
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        document.getElementById('filter-status').addEventListener('change', (e) => {
+            filterMessages(e.target.value);
+        });
+
+        function filterMessages(filter) {
+            // Update active stat card
+            document.querySelectorAll('.clickable-stat').forEach(card => card.classList.remove('active'));
+            document.getElementById('stat-' + filter).classList.add('active');
+            
+            // Update dropdown
+            document.getElementById('filter-status').value = filter;
+            
+            // Load filtered messages
+            loadMessages(filter);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadMessages();
+        });
+    </script>
+    <style>
+        .clickable-stat { cursor: pointer; transition: all 0.3s ease; }
+        .clickable-stat:hover { transform: translateY(-8px); border-color: rgba(var(--primary-rgb), 0.5); }
+        .clickable-stat.active { border: 2px solid var(--primary); box-shadow: 0 0 30px rgba(var(--primary-rgb), 0.3); }
+        .clickable-stat.active::before { transform: scaleX(1) !important; }
+    </style>
+</body>
+</html>

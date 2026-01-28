@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services | Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+    <div class="admin-container">
+        <div class="sidebar-overlay" id="sidebar-overlay"></div>
+        
+        <!-- Sidebar -->
+        <aside class="admin-sidebar" id="admin-sidebar">
+            <div class="sidebar-header">
+                <a href="../index.html" class="sidebar-logo">
+                    <div class="sidebar-logo-icon">✦</div>
+                    <div class="sidebar-logo-text">
+                        <h2>Portfolio</h2>
+                        <p>Admin Panel</p>
+                    </div>
+                </a>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Main Menu</div>
+                    <ul>
+                        <li class="nav-item"><a href="dashboard.html"><span class="nav-item-icon">📊</span><span>Dashboard</span></a></li>
+                        <li class="nav-item"><a href="profile.html"><span class="nav-item-icon">👤</span><span>Profile</span></a></li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Content</div>
+                    <ul>
+                        <li class="nav-item"><a href="projects.html"><span class="nav-item-icon">📂</span><span>Projects</span></a></li>
+                        <li class="nav-item"><a href="skills.html"><span class="nav-item-icon">🎯</span><span>Skills</span></a></li>
+                        <li class="nav-item"><a href="experience.html"><span class="nav-item-icon">💼</span><span>Experience</span></a></li>
+                        <li class="nav-item"><a href="services.html" class="active"><span class="nav-item-icon">🛠️</span><span>Services</span></a></li>
+                        <li class="nav-item"><a href="testimonials.html"><span class="nav-item-icon">⭐</span><span>Testimonials</span></a></li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Communication</div>
+                    <ul>
+                        <li class="nav-item"><a href="messages.html"><span class="nav-item-icon">💬</span><span>Messages</span><span class="nav-item-badge" id="unread-badge">0</span></a></li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Site</div>
+                    <ul>
+                        <li class="nav-item"><a href="site-settings.html"><span class="nav-item-icon">🌐</span><span>Site Settings</span></a></li>
+                        <li class="nav-item"><a href="themes.html"><span class="nav-item-icon">🎨</span><span>Themes</span></a></li>
+                        <li class="nav-item"><a href="seo.html"><span class="nav-item-icon">🔍</span><span>SEO</span></a></li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">System</div>
+                    <ul>
+                        <li class="nav-item"><a href="settings.html"><span class="nav-item-icon">⚙️</span><span>Settings</span></a></li>
+                        <li class="nav-item"><a href="backup.html"><span class="nav-item-icon">💾</span><span>Backup</span></a></li>
+                    </ul>
+                </div>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop" alt="Admin" class="sidebar-user-avatar">
+                    <div class="sidebar-user-info">
+                        <h4>Admin User</h4>
+                        <p>Administrator</p>
+                    </div>
+                </div>
+                <div class="sidebar-footer-links">
+                    <a href="../index.html">🌐 View Site</a>
+                    <a href="index.html" class="logout" onclick="sessionStorage.removeItem('admin_logged_in')">🚪 Logout</a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <div class="admin-header">
+                <div class="admin-header-left">
+                    <h1>Services</h1>
+                    <p>Manage the services you offer</p>
+                </div>
+                <div class="header-actions">
+                    <button class="header-btn mobile-menu-btn" id="mobile-menu-btn">☰</button>
+                    <button class="btn btn-primary" onclick="openServiceModal()">+ Add Service</button>
+                </div>
+            </div>
+
+            <!-- Services Grid -->
+            <div class="content-card">
+                <div class="content-card-header">
+                    <h2><span>🛠️</span> All Services</h2>
+                </div>
+                <div class="content-card-body">
+                    <div class="services-grid" id="services-grid">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Service Modal -->
+    <div class="modal-overlay" id="service-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2><span>🛠️</span> <span id="service-modal-title">Add Service</span></h2>
+                <button class="modal-close" onclick="closeModal('service-modal')">&times;</button>
+            </div>
+            <form id="service-form">
+                <input type="hidden" id="service-id">
+                <div class="form-group">
+                    <label>Service Title *</label>
+                    <input type="text" id="service-title" required placeholder="Web Development">
+                </div>
+                <div class="form-group">
+                    <label>Icon (Emoji) *</label>
+                    <input type="text" id="service-icon" required placeholder="🌐">
+                </div>
+                <div class="form-group">
+                    <label>Description *</label>
+                    <textarea id="service-description" required placeholder="Describe this service..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Price (Optional)</label>
+                    <input type="text" id="service-price" placeholder="$500+">
+                </div>
+                <div class="form-group">
+                    <label>Features (One per line)</label>
+                    <textarea id="service-features" placeholder="Feature 1&#10;Feature 2&#10;Feature 3"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('service-modal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Service</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast-container"></div>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/admin.js"></script>
+    <script>
+        function loadServices() {
+            const services = PortfolioData.getServices();
+            const html = services.map(service => `
+                <div class="service-card">
+                    <div class="service-icon">${service.icon}</div>
+                    <h3>${service.title}</h3>
+                    <p>${service.description}</p>
+                    ${service.price ? `<div class="service-price">${service.price}</div>` : ''}
+                    ${service.features && service.features.length ? `
+                        <ul class="service-features">
+                            ${service.features.map(f => `<li>✓ ${f}</li>`).join('')}
+                        </ul>
+                    ` : ''}
+                    <div class="service-actions">
+                        <button class="btn-edit" onclick="editService(${service.id})">✏️ Edit</button>
+                        <button class="btn-delete" onclick="deleteService(${service.id})">🗑️ Delete</button>
+                    </div>
+                </div>
+            `).join('');
+            document.getElementById('services-grid').innerHTML = html || '<div class="empty-state" style="grid-column: 1/-1;"><p>No services added yet</p></div>';
+        }
+
+        function openServiceModal() {
+            document.getElementById('service-form').reset();
+            document.getElementById('service-id').value = '';
+            document.getElementById('service-modal-title').textContent = 'Add Service';
+            openModal('service-modal');
+        }
+
+        function editService(id) {
+            const service = PortfolioData.getServices().find(s => s.id === id);
+            if (!service) return;
+            document.getElementById('service-id').value = service.id;
+            document.getElementById('service-title').value = service.title;
+            document.getElementById('service-icon').value = service.icon;
+            document.getElementById('service-description').value = service.description;
+            document.getElementById('service-price').value = service.price || '';
+            document.getElementById('service-features').value = (service.features || []).join('\n');
+            document.getElementById('service-modal-title').textContent = 'Edit Service';
+            openModal('service-modal');
+        }
+
+        function deleteService(id) {
+            protectedDelete(() => {
+                let services = PortfolioData.getServices().filter(s => s.id !== id);
+                PortfolioData.setData('services', services);
+                loadServices();
+            }, 'service');
+        }
+
+        document.getElementById('service-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const id = document.getElementById('service-id').value;
+            const featuresText = document.getElementById('service-features').value;
+            const features = featuresText ? featuresText.split('\n').filter(f => f.trim()) : [];
+            
+            const service = {
+                id: id ? parseInt(id) : Date.now(),
+                title: document.getElementById('service-title').value,
+                icon: document.getElementById('service-icon').value,
+                description: document.getElementById('service-description').value,
+                price: document.getElementById('service-price').value,
+                features: features
+            };
+            
+            protectedSave(() => {
+                let services = PortfolioData.getServices();
+                if (id) {
+                    const index = services.findIndex(s => s.id === parseInt(id));
+                    if (index !== -1) services[index] = service;
+                } else {
+                    services.push(service);
+                }
+                PortfolioData.setData('services', services);
+                closeModal('service-modal');
+                loadServices();
+            }, 'Service saved!');
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadServices();
+            document.getElementById('unread-badge').textContent = PortfolioData.getStats().unreadMessages;
+        });
+    </script>
+    <style>
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+        .service-card { background: var(--bg-dark); border-radius: 20px; padding: 30px; border: var(--border-glass); transition: all 0.3s ease; }
+        .service-card:hover { transform: translateY(-5px); border-color: rgba(var(--primary-rgb), 0.3); }
+        .service-icon { font-size: 3rem; margin-bottom: 20px; }
+        .service-card h3 { font-size: 1.3rem; margin-bottom: 10px; }
+        .service-card p { color: var(--text-secondary); margin-bottom: 15px; line-height: 1.7; }
+        .service-price { display: inline-block; padding: 8px 20px; background: var(--gradient); border-radius: 25px; font-weight: 600; margin-bottom: 15px; }
+        .service-features { list-style: none; margin-bottom: 20px; }
+        .service-features li { color: var(--text-secondary); padding: 5px 0; }
+        .service-actions { display: flex; gap: 10px; margin-top: 20px; padding-top: 20px; border-top: var(--border-glass); }
+        .service-actions button { flex: 1; padding: 10px; border: none; border-radius: 10px; cursor: pointer; font-size: 0.9rem; transition: all 0.3s ease; }
+    </style>
+</body>
+</html>

@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="World's Best Portfolio - Creative Developer & Designer">
+    <meta name="theme-color" content="#6366f1">
+    <title>Portfolio | Creative Developer & Designer</title>
+    
+    <!-- Preload Critical Assets -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- ═══════════════════════════════════════════════════════════════════════════
+         LOADING SCREEN
+         ═══════════════════════════════════════════════════════════════════════════ -->
+    <div class="loader" id="loader">
+        <div class="loader-logo">✦ Portfolio</div>
+        <div class="loader-bar">
+            <div class="loader-progress" id="loader-progress"></div>
+        </div>
+        <div class="loader-percent" id="loader-percent">0%</div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════════
+         MAGICAL BACKGROUND
+         ═══════════════════════════════════════════════════════════════════════════ -->
+    <div class="magic-bg"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grid-overlay"></div>
+    <div id="particles-js"></div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-ring" id="cursor-ring"></div>
+
+    <!-- Scroll Progress -->
+    <div class="scroll-progress" id="scroll-progress"></div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════════
+         THEME SWITCHER
+         ═══════════════════════════════════════════════════════════════════════════ -->
+    <div class="theme-switcher">
+        <button class="theme-btn active" data-theme="default" title="Cosmic Purple"></button>
+        <button class="theme-btn" data-theme="ocean" title="Ocean Blue"></button>
+        <button class="theme-btn" data-theme="sunset" title="Sunset Orange"></button>
+        <button class="theme-btn" data-theme="forest" title="Forest Green"></button>
+        <button class="theme-btn" data-theme="purple" title="Royal Purple"></button>
+        <button class="theme-btn" data-theme="neon" title="Neon Dreams"></button>
+        <button class="theme-btn" data-theme="gold" title="Golden Hour"></button>
+        <button class="theme-btn" data-theme="rose" title="Rose Garden"></button>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════════
+         NAVIGATION
+         ═══════════════════════════════════════════════════════════════════════════ -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-content">
+            <a href="index.html" class="logo magnetic">
+                <span class="logo-icon">✦</span>
+                <span>Portfolio</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html" class="active magnetic">Home</a></li>
+                <li><a href="about.html" class="magnetic">About</a></li>
+                <li><a href="projects.html" class="magnetic">Projects</a></li>
+                <li><a href="skills.html" class="magnetic">Skills</a></li>
+                <li><a href="contact.html" class="magnetic">Contact</a></li>
+            </ul>
+            <div class="menu-toggle" id="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════════
+         HERO SECTION
+         ═══════════════════════════════════════════════════════════════════════════ -->
+    <section class="hero">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <div class="hero-badge reveal">
+                    <span class="status-dot"></span>
+                    <span>Available for work</span>
+                </div>
+                
+                <h1>
+                    <span class="line reveal delay-100">
+                        <span>Hi, I'm</span>
+                    </span>
+                    <span class="line reveal delay-200">
+                        <span class="gradient-text gradient-flow" data-profile="name">John Developer</span>
+                    </span>
+                </h1>
+                
+                <p class="hero-subtitle reveal delay-300">
+                    <span>I'm a </span>
+                    <span class="typing-text" id="typing-text">Full Stack Developer</span>
+                </p>
+                
+                <p class="hero-description reveal delay-400" data-profile="tagline">
+                    Crafting exceptional digital experiences through innovative design and cutting-edge technology. Turning complex problems into elegant solutions.
+                </p>
+                
+                <div class="hero-buttons reveal delay-500">
+                    <a href="projects.html" class="btn btn-primary btn-glow magnetic ripple">
+                        <span>View My Work</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </a>
+                    <a href="contact.html" class="btn btn-secondary magnetic ripple">
+                        <span>Let's Talk</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                        </svg>
+                    </a>
+                </div>
+                
+                <div class="hero-stats reveal delay-600">
+                    <div class="hero-stat">
+                        <h3><span class="counter" data-count="5">0</span>+</h3>
+                        <p>Years Experience</p>
+                    </div>
+                    <div class="hero-stat">
+                        <h3><span class="counter" data-count="50">0</span>+</h3>
+                        <p>Projects Done</p>
+                    </div>
+                    <div class="hero-stat">
+                        <h3><span class="counter" data-count="30">0</span>+</h3>
+                        <p>Happy Clients</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hero-image reveal-scale delay-300">
+                <div class="hero-image-wrapper">
+                    <div class="hero-image-ring"></div>
+                    <div class="hero-image-ring hero-image-ring-2"></div>
+                    <img class="hero-image-main morph-blob" data-profile="image" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&h=500&fit=crop&crop=face" alt="Profile">
+                    
+                    <!-- Floating Cards -->
+                    <div class="hero-floating-card float">
+                        <div class="floating-icon">🚀</div>
+                        <div class="floating-content">
+                            <h4>Fast Delivery</h4>
+                            <p>Quick turnaround</p>
+                        </div>
+                    </div>
+                    <div class="hero-floating-card float-delayed">
+                        <div class="floating-icon">💎</div>
+                        <div class="floating-content">
+                            <h4>Quality Code</h4>
+                            <p>Clean & scalable</p>
+                        </div>
+                    </div>
+                    <div class="hero-floating-card float-slow">
+                        <div class="floating-icon">✨</div>
+                        <div class="floating-content">
+                            <h4>Modern Design</h4>
+                            <p>Pixel perfect</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════════
+         MARQUEE SECTION
+         ═══════════════════════════════════════════════════════════════════════════ -->
+    <section style="padding: 40px 0; overflow: hidden; border-top: var(--border-glass); border-bottom: var(--border-glass);">
+        <div class="marquee">
+            <div class="marquee-content">
+                <span style="font-size: 1.5rem; font-weight: 700; color: var(--text-muted);">✦ WEB DEVELOPMENT</span>
+                <span style="font-size: 1.5rem; font-weight: 700; color: var(--text-muted);">✦ UI/UX DESIGN</span>
+                <span style="font-size: 1.5rem; font-weight: 700; color: var(--text-muted);">✦ MOBILE APPS</span>
+                <span style="font-size: 1.5rem; font-weight: 700; color: var(--text-muted);">✦ AI SOLUTIONS</span>
+                <span style="font-size: 1.5rem; font-weight: 700; color: var(--text-muted);">✦ CLOUD SERVICES</span>
+                <span style="font-size: 1.5rem; font-weight: 700; color: var(--text-muted);">✦ WEB DEVELOPMENT</span>
+                <span style="font-size: 1.5rem; font-weight: 700; color: var(--text-muted);">✦ UI/UX DESIGN</span>
+                <span style="font-size: 1.5rem; font-weight: 700; color: var(--text-muted);">✦ MOBILE APPS</span>
+                <span style="font-size: 1.5rem; font-weight: 700; color: var(--text-muted);">✦ AI SOLUTIONS</span>
+                <span style="font-size: 1.5rem; font-weight: 700; color: var(--text-muted);">✦ CLOUD SERVICES</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════════
+         FEATURED PROJECTS
+         ═══════════════════════════════════════════════════════════════════════════ -->
+    <section id="projects">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge reveal">Featured Work</span>
+                <h2 class="reveal delay-100">My Latest Projects</h2>
+                <p class="reveal delay-200">Showcasing some of my recent work that I'm most proud of</p>
+            </div>
+            
+            <div class="projects-grid stagger-children" id="featured-projects-container">
+                <!-- Projects loaded dynamically -->
+            </div>
+            
+            <div style="text-align: center; margin-top: 60px;" class="reveal">
+                <a href="projects.html" class="btn btn-secondary magnetic ripple">
+                    <span>View All Projects</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════════
+         SKILLS SECTION
+         ═══════════════════════════════════════════════════════════════════════════ -->
+    <section style="background: var(--bg-card-solid);">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge reveal">Expertise</span>
+                <h2 class="reveal delay-100">Skills & Technologies</h2>
+                <p class="reveal delay-200">The tools and technologies I use to bring ideas to life</p>
+            </div>
+            
+            <div class="skills-grid stagger-children" id="skills-preview-container">
+                <!-- Skills loaded dynamically -->
+            </div>
+            
+            <div style="text-align: center; margin-top: 60px;" class="reveal">
+                <a href="skills.html" class="btn btn-secondary magnetic ripple">
+                    <span>See All Skills</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════════
+         TESTIMONIALS / MARQUEE
+         ═══════════════════════════════════════════════════════════════════════════ -->
+    <section style="padding: 60px 0; overflow: hidden;">
+        <div class="marquee marquee-reverse">
+            <div class="marquee-content">
+                <span style="font-size: 1.3rem; color: var(--text-secondary);">⭐⭐⭐⭐⭐ "Exceptional work and great communication" — Client</span>
+                <span style="font-size: 1.3rem; color: var(--text-secondary);">⭐⭐⭐⭐⭐ "Delivered beyond expectations" — Startup CEO</span>
+                <span style="font-size: 1.3rem; color: var(--text-secondary);">⭐⭐⭐⭐⭐ "Best developer I've worked with" — Agency</span>
+                <span style="font-size: 1.3rem; color: var(--text-secondary);">⭐⭐⭐⭐⭐ "Exceptional work and great communication" — Client</span>
+                <span style="font-size: 1.3rem; color: var(--text-secondary);">⭐⭐⭐⭐⭐ "Delivered beyond expectations" — Startup CEO</span>
+                <span style="font-size: 1.3rem; color: var(--text-secondary);">⭐⭐⭐⭐⭐ "Best developer I've worked with" — Agency</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════════
+         CTA SECTION
+         ═══════════════════════════════════════════════════════════════════════════ -->
+    <section>
+        <div class="container">
+            <div class="glass-card reveal glow-pulse" style="text-align: center; padding: 80px 60px; background: var(--gradient); border: none;">
+                <h2 style="font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 20px; color: white; letter-spacing: -1px;">Let's Create Something Amazing</h2>
+                <p style="font-size: 1.2rem; margin-bottom: 40px; opacity: 0.9; color: white; max-width: 600px; margin-left: auto; margin-right: auto;">Have a project in mind? I'd love to hear about it. Let's discuss how we can work together.</p>
+                <a href="contact.html" class="btn magnetic ripple" style="background: white; color: var(--primary); padding: 18px 50px; font-size: 1.1rem;">
+                    <span>Start a Project</span>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════════
+         FOOTER
+         ═══════════════════════════════════════════════════════════════════════════ -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <span class="logo-icon">✦</span>
+                        <span>Portfolio</span>
+                    </a>
+                    <p style="margin-top: 20px;" data-profile="tagline">Crafting exceptional digital experiences through innovative design and cutting-edge technology.</p>
+                    <div class="social-links">
+                        <a href="#" data-social="github" class="magnetic" title="GitHub">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                        </a>
+                        <a href="#" data-social="linkedin" class="magnetic" title="LinkedIn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                        </a>
+                        <a href="#" data-social="twitter" class="magnetic" title="Twitter">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.953 4.57a10 10 0 0 1-2.825.775 4.958 4.958 0 0 0 2.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 0 0-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 0 0-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 0 1-2.228-.616v.06a4.923 4.923 0 0 0 3.946 4.827 4.996 4.996 0 0 1-2.212.085 4.936 4.936 0 0 0 4.604 3.417 9.867 9.867 0 0 1-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 0 0 7.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0 0 24 4.59z"/></svg>
+                        </a>
+                        <a href="#" data-social="instagram" class="magnetic" title="Instagram">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Navigation</h3>
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About</a>
+                    <a href="projects.html">Projects</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Services</h3>
+                    <a href="#">Web Development</a>
+                    <a href="#">UI/UX Design</a>
+                    <a href="#">Mobile Apps</a>
+                    <a href="#">Consulting</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <a href="mailto:" data-profile="email">john@example.com</a>
+                    <a href="#" data-profile="phone">+1 234 567 890</a>
+                    <a href="#" data-profile="location">New York, USA</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 <span data-profile="name">Portfolio</span>. Crafted with ❤️</p>
+                <p>All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════════
+         FIXED ELEMENTS
+         ═══════════════════════════════════════════════════════════════════════════ -->
+    
+    <!-- Admin Link -->
+    <a href="admin/index.html" class="admin-link magnetic">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        <span>Admin</span>
+    </a>
+    
+    <!-- Back to Top -->
+    <button class="back-to-top magnetic" id="back-to-top" title="Back to top">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 15l-6-6-6 6"/>
+        </svg>
+    </button>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════════
+         SCRIPTS
+         ═══════════════════════════════════════════════════════════════════════════ -->
+    <script src="js/data.js"></script>
+    <script src="js/particles.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Load featured projects
+        document.addEventListener('DOMContentLoaded', () => {
+            try {
+                // Load profile data
+                const profile = PortfolioData.getProfile();
+                document.querySelectorAll('[data-profile]').forEach(el => {
+                    const key = el.getAttribute('data-profile');
+                    if (profile[key]) {
+                        if (el.tagName === 'IMG') {
+                            el.src = profile[key];
+                        } else {
+                            el.textContent = profile[key];
+                        }
+                    }
+                });
+                
+                // Load featured projects
+                const container = document.getElementById('featured-projects-container');
+                if (container) {
+                    const projects = PortfolioData.getProjects().filter(p => p.featured && p.status === 'active').slice(0, 3);
+                    if (projects.length > 0) {
+                        container.innerHTML = projects.map((project) => `
+                            <div class="project-card tilt-3d shine" data-category="${project.category}">
+                                <div class="project-image">
+                                    <img src="${project.image}" alt="${project.title}" loading="lazy">
+                                    <div class="project-overlay">
+                                        <span class="project-category">${project.category.toUpperCase()}</span>
+                                    </div>
+                                </div>
+                                <div class="project-content">
+                                    <h3>${project.title}</h3>
+                                    <p>${project.description}</p>
+                                    <div class="project-tags">
+                                        ${project.tags.map(tag => `<span>${tag}</span>`).join('')}
+                                    </div>
+                                    <div class="project-links">
+                                        <a href="${project.link}" class="btn btn-primary magnetic" target="_blank">View Live</a>
+                                        <a href="${project.github}" class="btn btn-secondary magnetic" target="_blank">Source</a>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('');
+                    } else {
+                        container.innerHTML = '<p style="text-align:center;color:var(--text-secondary);grid-column:1/-1;">No featured projects yet. Add some in the admin panel!</p>';
+                    }
+                }
+
+                // Load skills preview
+                const skillsContainer = document.getElementById('skills-preview-container');
+                if (skillsContainer) {
+                    const skills = PortfolioData.getSkills().slice(0, 8);
+                    if (skills.length > 0) {
+                        skillsContainer.innerHTML = skills.map((skill) => `
+                            <div class="skill-card shine">
+                                <div class="skill-icon">${skill.icon}</div>
+                                <h3>${skill.name}</h3>
+                                <div class="skill-progress">
+                                    <div class="skill-progress-bar" data-level="${skill.level}"></div>
+                                </div>
+                                <span class="skill-level">${skill.level}%</span>
+                            </div>
+                        `).join('');
+                    }
+                }
+
+                // Initialize animations after content loads
+                setTimeout(() => {
+                    if (window.MasterAnimations) {
+                        window.MasterAnimations.initScrollReveal();
+                        window.MasterAnimations.initSkillBars();
+                        window.MasterAnimations.initCounters();
+                    }
+                }, 200);
+            } catch (error) {
+                console.error('Error loading content:', error);
+            }
+        });
+    </script>
+</body>
+</html>

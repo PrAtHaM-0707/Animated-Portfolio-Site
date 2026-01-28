@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site Settings | Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+    <div class="admin-container">
+        <div class="sidebar-overlay" id="sidebar-overlay"></div>
+        
+        <!-- Sidebar -->
+        <aside class="admin-sidebar" id="admin-sidebar">
+            <div class="sidebar-header">
+                <a href="../index.html" class="sidebar-logo">
+                    <div class="sidebar-logo-icon">✦</div>
+                    <div class="sidebar-logo-text">
+                        <h2>Portfolio</h2>
+                        <p>Admin Panel</p>
+                    </div>
+                </a>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Main Menu</div>
+                    <ul>
+                        <li class="nav-item"><a href="dashboard.html"><span class="nav-item-icon">📊</span><span>Dashboard</span></a></li>
+                        <li class="nav-item"><a href="profile.html"><span class="nav-item-icon">👤</span><span>Profile</span></a></li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Content</div>
+                    <ul>
+                        <li class="nav-item"><a href="projects.html"><span class="nav-item-icon">📂</span><span>Projects</span></a></li>
+                        <li class="nav-item"><a href="skills.html"><span class="nav-item-icon">🎯</span><span>Skills</span></a></li>
+                        <li class="nav-item"><a href="experience.html"><span class="nav-item-icon">💼</span><span>Experience</span></a></li>
+                        <li class="nav-item"><a href="services.html"><span class="nav-item-icon">🛠️</span><span>Services</span></a></li>
+                        <li class="nav-item"><a href="testimonials.html"><span class="nav-item-icon">⭐</span><span>Testimonials</span></a></li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Communication</div>
+                    <ul>
+                        <li class="nav-item"><a href="messages.html"><span class="nav-item-icon">💬</span><span>Messages</span><span class="nav-item-badge" id="unread-badge">0</span></a></li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Site</div>
+                    <ul>
+                        <li class="nav-item"><a href="site-settings.html" class="active"><span class="nav-item-icon">🌐</span><span>Site Settings</span></a></li>
+                        <li class="nav-item"><a href="themes.html"><span class="nav-item-icon">🎨</span><span>Themes</span></a></li>
+                        <li class="nav-item"><a href="seo.html"><span class="nav-item-icon">🔍</span><span>SEO</span></a></li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">System</div>
+                    <ul>
+                        <li class="nav-item"><a href="settings.html"><span class="nav-item-icon">⚙️</span><span>Settings</span></a></li>
+                        <li class="nav-item"><a href="backup.html"><span class="nav-item-icon">💾</span><span>Backup</span></a></li>
+                    </ul>
+                </div>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop" alt="Admin" class="sidebar-user-avatar">
+                    <div class="sidebar-user-info">
+                        <h4>Admin User</h4>
+                        <p>Administrator</p>
+                    </div>
+                </div>
+                <div class="sidebar-footer-links">
+                    <a href="../index.html">🌐 View Site</a>
+                    <a href="index.html" class="logout" onclick="sessionStorage.removeItem('admin_logged_in')">🚪 Logout</a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <div class="admin-header">
+                <div class="admin-header-left">
+                    <h1>Site Settings</h1>
+                    <p>Customize every aspect of your portfolio website</p>
+                </div>
+                <div class="header-actions">
+                    <button class="header-btn mobile-menu-btn" id="mobile-menu-btn">☰</button>
+                    <a href="../index.html" target="_blank" class="btn btn-secondary">👁 Preview Site</a>
+                </div>
+            </div>
+
+            <!-- Logo Preview -->
+            <div class="content-card" style="margin-bottom: 25px;">
+                <div class="content-card-body" style="display: flex; align-items: center; gap: 30px; flex-wrap: wrap;">
+                    <div class="logo-preview">
+                        <div class="logo-preview-icon" id="preview-logo-icon">✦</div>
+                        <div class="logo-preview-text">
+                            <h2 id="preview-site-name">Portfolio</h2>
+                            <p id="preview-tagline">Creative Developer</p>
+                        </div>
+                    </div>
+                    <div style="flex: 1; min-width: 200px;">
+                        <h3 style="margin-bottom: 5px;">Live Preview</h3>
+                        <p style="color: var(--text-secondary);">Changes will reflect immediately on your site</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Branding Settings -->
+            <div class="content-card">
+                <div class="content-card-header">
+                    <h2><span>🏷️</span> Branding</h2>
+                </div>
+                <div class="content-card-body">
+                    <form id="branding-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Site Name *</label>
+                                <input type="text" id="site-name" placeholder="Portfolio" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Site Tagline</label>
+                                <input type="text" id="site-tagline" placeholder="Creative Developer">
+                            </div>
+                            <div class="form-group">
+                                <label>Logo Icon (Emoji or Text)</label>
+                                <input type="text" id="logo-icon" placeholder="✦" maxlength="5">
+                            </div>
+                            <div class="form-group">
+                                <label>Logo Image URL (Optional)</label>
+                                <input type="url" id="logo-image" placeholder="https://example.com/logo.png">
+                            </div>
+                            <div class="form-group full-width">
+                                <label>Favicon URL</label>
+                                <input type="url" id="favicon-url" placeholder="https://example.com/favicon.ico">
+                            </div>
+                        </div>
+                        <div class="form-actions" style="justify-content: flex-start;">
+                            <button type="submit" class="btn btn-primary">Save Branding</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Hero Section Settings -->
+            <div class="content-card">
+                <div class="content-card-header">
+                    <h2><span>🦸</span> Hero Section</h2>
+                </div>
+                <div class="content-card-body">
+                    <form id="hero-form">
+                        <div class="form-group">
+                            <label>Hero Title Prefix</label>
+                            <input type="text" id="hero-prefix" placeholder="Hi, I'm">
+                        </div>
+                        <div class="form-group">
+                            <label>Typing Text (One per line)</label>
+                            <textarea id="hero-typing" placeholder="Full Stack Developer&#10;UI/UX Designer&#10;Problem Solver"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Hero Description</label>
+                            <textarea id="hero-description" placeholder="Brief description about yourself..."></textarea>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Primary Button Text</label>
+                                <input type="text" id="hero-btn-primary" placeholder="View My Work">
+                            </div>
+                            <div class="form-group">
+                                <label>Secondary Button Text</label>
+                                <input type="text" id="hero-btn-secondary" placeholder="Let's Talk">
+                            </div>
+                        </div>
+                        
+                        <h4 style="margin: 25px 0 15px; color: var(--text-secondary);">Stats Section</h4>
+                        <div class="form-grid" style="grid-template-columns: repeat(3, 1fr);">
+                            <div class="form-group">
+                                <label>Stat 1 Value</label>
+                                <input type="text" id="stat1-value" placeholder="5+">
+                            </div>
+                            <div class="form-group">
+                                <label>Stat 1 Label</label>
+                                <input type="text" id="stat1-label" placeholder="Years Experience">
+                            </div>
+                            <div class="form-group">
+                                <label>Show Stat 1</label>
+                                <select id="stat1-show">
+                                    <option value="true">Yes</option>
+                                    <option value="false">No</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Stat 2 Value</label>
+                                <input type="text" id="stat2-value" placeholder="50+">
+                            </div>
+                            <div class="form-group">
+                                <label>Stat 2 Label</label>
+                                <input type="text" id="stat2-label" placeholder="Projects Done">
+                            </div>
+                            <div class="form-group">
+                                <label>Show Stat 2</label>
+                                <select id="stat2-show">
+                                    <option value="true">Yes</option>
+                                    <option value="false">No</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Stat 3 Value</label>
+                                <input type="text" id="stat3-value" placeholder="30+">
+                            </div>
+                            <div class="form-group">
+                                <label>Stat 3 Label</label>
+                                <input type="text" id="stat3-label" placeholder="Happy Clients">
+                            </div>
+                            <div class="form-group">
+                                <label>Show Stat 3</label>
+                                <select id="stat3-show">
+                                    <option value="true">Yes</option>
+                                    <option value="false">No</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-actions" style="justify-content: flex-start;">
+                            <button type="submit" class="btn btn-primary">Save Hero Settings</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Navigation Settings -->
+            <div class="content-card">
+                <div class="content-card-header">
+                    <h2><span>🧭</span> Navigation</h2>
+                </div>
+                <div class="content-card-body">
+                    <form id="nav-form">
+                        <p style="color: var(--text-secondary); margin-bottom: 20px;">Enable or disable pages in your navigation</p>
+                        
+                        <div class="toggle-row">
+                            <div class="toggle-row-info">
+                                <h4>Home Page</h4>
+                                <p>Main landing page</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="nav-home" checked disabled>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="toggle-row">
+                            <div class="toggle-row-info">
+                                <h4>About Page</h4>
+                                <p>Your bio and background</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="nav-about" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="toggle-row">
+                            <div class="toggle-row-info">
+                                <h4>Projects Page</h4>
+                                <p>Portfolio showcase</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="nav-projects" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="toggle-row">
+                            <div class="toggle-row-info">
+                                <h4>Skills Page</h4>
+                                <p>Your expertise</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="nav-skills" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="toggle-row">
+                            <div class="toggle-row-info">
+                                <h4>Contact Page</h4>
+                                <p>Contact form</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="nav-contact" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="form-actions" style="justify-content: flex-start;">
+                            <button type="submit" class="btn btn-primary">Save Navigation</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Footer Settings -->
+            <div class="content-card">
+                <div class="content-card-header">
+                    <h2><span>📋</span> Footer</h2>
+                </div>
+                <div class="content-card-body">
+                    <form id="footer-form">
+                        <div class="form-group">
+                            <label>Copyright Text</label>
+                            <input type="text" id="footer-copyright" placeholder="© 2024 Portfolio. All rights reserved.">
+                        </div>
+                        <div class="form-group">
+                            <label>Footer Tagline</label>
+                            <input type="text" id="footer-tagline" placeholder="Crafted with ❤️">
+                        </div>
+                        
+                        <h4 style="margin: 25px 0 15px; color: var(--text-secondary);">Footer Links</h4>
+                        <div class="toggle-row">
+                            <div class="toggle-row-info">
+                                <h4>Show Social Links</h4>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="footer-social" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="toggle-row">
+                            <div class="toggle-row-info">
+                                <h4>Show Navigation Links</h4>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="footer-nav" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="form-actions" style="justify-content: flex-start;">
+                            <button type="submit" class="btn btn-primary">Save Footer</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Display Settings -->
+            <div class="content-card">
+                <div class="content-card-header">
+                    <h2><span>🎛️</span> Display Options</h2>
+                </div>
+                <div class="content-card-body">
+                    <form id="display-form">
+                        <div class="toggle-row">
+                            <div class="toggle-row-info">
+                                <h4>Show Theme Switcher</h4>
+                                <p>Let visitors change theme colors</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="show-theme-switcher" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="toggle-row">
+                            <div class="toggle-row-info">
+                                <h4>Random Theme on Load</h4>
+                                <p>Theme changes each page reload</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="random-theme">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="toggle-row">
+                            <div class="toggle-row-info">
+                                <h4>Show Particles Background</h4>
+                                <p>Animated floating particles</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="show-particles" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="toggle-row">
+                            <div class="toggle-row-info">
+                                <h4>Enable Animations</h4>
+                                <p>Scroll and hover animations</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="enable-animations" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="toggle-row">
+                            <div class="toggle-row-info">
+                                <h4>Show Scroll Progress</h4>
+                                <p>Progress bar at top of page</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="show-scroll-progress" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="toggle-row">
+                            <div class="toggle-row-info">
+                                <h4>Show Back to Top Button</h4>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="show-back-top" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="toggle-row">
+                            <div class="toggle-row-info">
+                                <h4>Show Admin Link</h4>
+                                <p>Admin button at bottom right</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="show-admin-link" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="form-actions" style="justify-content: flex-start;">
+                            <button type="submit" class="btn btn-primary">Save Display Options</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="toast-container"></div>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/admin.js"></script>
+    <script>
+        function loadSiteSettings() {
+            const settings = PortfolioData.getSettings();
+            const site = settings.site || {};
+            
+            // Branding
+            document.getElementById('site-name').value = site.siteName || 'Portfolio';
+            document.getElementById('site-tagline').value = site.tagline || 'Creative Developer';
+            document.getElementById('logo-icon').value = site.logoIcon || '✦';
+            document.getElementById('logo-image').value = site.logoImage || '';
+            document.getElementById('favicon-url').value = site.favicon || '';
+            
+            // Update preview
+            document.getElementById('preview-site-name').textContent = site.siteName || 'Portfolio';
+            document.getElementById('preview-tagline').textContent = site.tagline || 'Creative Developer';
+            document.getElementById('preview-logo-icon').textContent = site.logoIcon || '✦';
+            
+            // Hero
+            const hero = site.hero || {};
+            document.getElementById('hero-prefix').value = hero.prefix || "Hi, I'm";
+            document.getElementById('hero-typing').value = (hero.typingText || ['Full Stack Developer']).join('\n');
+            document.getElementById('hero-description').value = hero.description || '';
+            document.getElementById('hero-btn-primary').value = hero.btnPrimary || 'View My Work';
+            document.getElementById('hero-btn-secondary').value = hero.btnSecondary || "Let's Talk";
+            
+            // Stats
+            const stats = hero.stats || [{}, {}, {}];
+            document.getElementById('stat1-value').value = stats[0]?.value || '5+';
+            document.getElementById('stat1-label').value = stats[0]?.label || 'Years Experience';
+            document.getElementById('stat1-show').value = stats[0]?.show !== false ? 'true' : 'false';
+            document.getElementById('stat2-value').value = stats[1]?.value || '50+';
+            document.getElementById('stat2-label').value = stats[1]?.label || 'Projects Done';
+            document.getElementById('stat2-show').value = stats[1]?.show !== false ? 'true' : 'false';
+            document.getElementById('stat3-value').value = stats[2]?.value || '30+';
+            document.getElementById('stat3-label').value = stats[2]?.label || 'Happy Clients';
+            document.getElementById('stat3-show').value = stats[2]?.show !== false ? 'true' : 'false';
+            
+            // Navigation
+            const nav = site.navigation || {};
+            document.getElementById('nav-about').checked = nav.about !== false;
+            document.getElementById('nav-projects').checked = nav.projects !== false;
+            document.getElementById('nav-skills').checked = nav.skills !== false;
+            document.getElementById('nav-contact').checked = nav.contact !== false;
+            
+            // Footer
+            const footer = site.footer || {};
+            document.getElementById('footer-copyright').value = footer.copyright || '';
+            document.getElementById('footer-tagline').value = footer.tagline || 'Crafted with ❤️';
+            document.getElementById('footer-social').checked = footer.showSocial !== false;
+            document.getElementById('footer-nav').checked = footer.showNav !== false;
+            
+            // Display
+            document.getElementById('show-theme-switcher').checked = settings.themeSwitcherVisible !== false;
+            document.getElementById('random-theme').checked = settings.randomTheme || false;
+            document.getElementById('show-particles').checked = settings.particlesEnabled !== false;
+            document.getElementById('enable-animations').checked = settings.animationsEnabled !== false;
+            document.getElementById('show-scroll-progress').checked = site.showScrollProgress !== false;
+            document.getElementById('show-back-top').checked = site.showBackToTop !== false;
+            document.getElementById('show-admin-link').checked = site.showAdminLink !== false;
+            
+            document.getElementById('unread-badge').textContent = PortfolioData.getStats().unreadMessages;
+        }
+
+        // Live preview updates
+        document.getElementById('site-name').addEventListener('input', (e) => {
+            document.getElementById('preview-site-name').textContent = e.target.value || 'Portfolio';
+        });
+        document.getElementById('site-tagline').addEventListener('input', (e) => {
+            document.getElementById('preview-tagline').textContent = e.target.value || 'Creative Developer';
+        });
+        document.getElementById('logo-icon').addEventListener('input', (e) => {
+            document.getElementById('preview-logo-icon').textContent = e.target.value || '✦';
+        });
+
+        document.getElementById('branding-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            protectedSave(() => {
+                const settings = PortfolioData.getSettings();
+                if (!settings.site) settings.site = {};
+                settings.site.siteName = document.getElementById('site-name').value;
+                settings.site.tagline = document.getElementById('site-tagline').value;
+                settings.site.logoIcon = document.getElementById('logo-icon').value;
+                settings.site.logoImage = document.getElementById('logo-image').value;
+                settings.site.favicon = document.getElementById('favicon-url').value;
+                PortfolioData.updateSettings(settings);
+            }, 'Branding saved!');
+        });
+
+        document.getElementById('hero-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const settings = PortfolioData.getSettings();
+            if (!settings.site) settings.site = {};
+            settings.site.hero = {
+                prefix: document.getElementById('hero-prefix').value,
+                typingText: document.getElementById('hero-typing').value.split('\n').filter(t => t.trim()),
+                description: document.getElementById('hero-description').value,
+                btnPrimary: document.getElementById('hero-btn-primary').value,
+                btnSecondary: document.getElementById('hero-btn-secondary').value,
+                stats: [
+                    { value: document.getElementById('stat1-value').value, label: document.getElementById('stat1-label').value, show: document.getElementById('stat1-show').value === 'true' },
+                    { value: document.getElementById('stat2-value').value, label: document.getElementById('stat2-label').value, show: document.getElementById('stat2-show').value === 'true' },
+                    { value: document.getElementById('stat3-value').value, label: document.getElementById('stat3-label').value, show: document.getElementById('stat3-show').value === 'true' }
+                ]
+            };
+            PortfolioData.updateSettings(settings);
+            showToast('Hero settings saved!', 'success');
+        });
+
+        document.getElementById('nav-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const settings = PortfolioData.getSettings();
+            if (!settings.site) settings.site = {};
+            settings.site.navigation = {
+                about: document.getElementById('nav-about').checked,
+                projects: document.getElementById('nav-projects').checked,
+                skills: document.getElementById('nav-skills').checked,
+                contact: document.getElementById('nav-contact').checked
+            };
+            PortfolioData.updateSettings(settings);
+            showToast('Navigation saved!', 'success');
+        });
+
+        document.getElementById('footer-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const settings = PortfolioData.getSettings();
+            if (!settings.site) settings.site = {};
+            settings.site.footer = {
+                copyright: document.getElementById('footer-copyright').value,
+                tagline: document.getElementById('footer-tagline').value,
+                showSocial: document.getElementById('footer-social').checked,
+                showNav: document.getElementById('footer-nav').checked
+            };
+            PortfolioData.updateSettings(settings);
+            showToast('Footer settings saved!', 'success');
+        });
+
+        document.getElementById('display-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const settings = PortfolioData.getSettings();
+            if (!settings.site) settings.site = {};
+            settings.themeSwitcherVisible = document.getElementById('show-theme-switcher').checked;
+            settings.randomTheme = document.getElementById('random-theme').checked;
+            settings.particlesEnabled = document.getElementById('show-particles').checked;
+            settings.animationsEnabled = document.getElementById('enable-animations').checked;
+            settings.site.showScrollProgress = document.getElementById('show-scroll-progress').checked;
+            settings.site.showBackToTop = document.getElementById('show-back-top').checked;
+            settings.site.showAdminLink = document.getElementById('show-admin-link').checked;
+            PortfolioData.updateSettings(settings);
+            showToast('Display options saved!', 'success');
+        });
+
+        document.addEventListener('DOMContentLoaded', loadSiteSettings);
+    </script>
+    <style>
+        .logo-preview {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px 30px;
+            background: var(--bg-dark);
+            border-radius: 16px;
+            border: var(--border-glass);
+        }
+        .logo-preview-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        .logo-preview-text h2 {
+            font-size: 1.3rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .logo-preview-text p {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+    </style>
+</body>
+</html>

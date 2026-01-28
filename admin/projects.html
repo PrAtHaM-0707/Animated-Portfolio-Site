@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+    <div class="admin-container">
+        <div class="sidebar-overlay" id="sidebar-overlay"></div>
+        
+        <!-- Sidebar -->
+        <aside class="admin-sidebar" id="admin-sidebar">
+            <div class="sidebar-header">
+                <a href="../index.html" class="sidebar-logo">
+                    <div class="sidebar-logo-icon">✦</div>
+                    <div class="sidebar-logo-text">
+                        <h2>Portfolio</h2>
+                        <p>Admin Panel</p>
+                    </div>
+                </a>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Main Menu</div>
+                    <ul>
+                        <li class="nav-item"><a href="dashboard.html"><span class="nav-item-icon">📊</span><span>Dashboard</span></a></li>
+                        <li class="nav-item"><a href="profile.html"><span class="nav-item-icon">👤</span><span>Profile</span></a></li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Content</div>
+                    <ul>
+                        <li class="nav-item"><a href="projects.html" class="active"><span class="nav-item-icon">📂</span><span>Projects</span></a></li>
+                        <li class="nav-item"><a href="skills.html"><span class="nav-item-icon">🎯</span><span>Skills</span></a></li>
+                        <li class="nav-item"><a href="experience.html"><span class="nav-item-icon">💼</span><span>Experience</span></a></li>
+                        <li class="nav-item"><a href="services.html"><span class="nav-item-icon">🛠️</span><span>Services</span></a></li>
+                        <li class="nav-item"><a href="testimonials.html"><span class="nav-item-icon">⭐</span><span>Testimonials</span></a></li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Communication</div>
+                    <ul>
+                        <li class="nav-item"><a href="messages.html"><span class="nav-item-icon">💬</span><span>Messages</span><span class="nav-item-badge" id="unread-badge">0</span></a></li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Site</div>
+                    <ul>
+                        <li class="nav-item"><a href="site-settings.html"><span class="nav-item-icon">🌐</span><span>Site Settings</span></a></li>
+                        <li class="nav-item"><a href="themes.html"><span class="nav-item-icon">🎨</span><span>Themes</span></a></li>
+                        <li class="nav-item"><a href="seo.html"><span class="nav-item-icon">🔍</span><span>SEO</span></a></li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">System</div>
+                    <ul>
+                        <li class="nav-item"><a href="settings.html"><span class="nav-item-icon">⚙️</span><span>Settings</span></a></li>
+                        <li class="nav-item"><a href="backup.html"><span class="nav-item-icon">💾</span><span>Backup</span></a></li>
+                    </ul>
+                </div>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop" alt="Admin" class="sidebar-user-avatar">
+                    <div class="sidebar-user-info">
+                        <h4>Admin User</h4>
+                        <p>Administrator</p>
+                    </div>
+                </div>
+                <div class="sidebar-footer-links">
+                    <a href="../index.html">🌐 View Site</a>
+                    <a href="index.html" class="logout" onclick="sessionStorage.removeItem('admin_logged_in')">🚪 Logout</a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <div class="admin-header">
+                <div class="admin-header-left">
+                    <h1>Projects</h1>
+                    <p>Manage your portfolio projects</p>
+                </div>
+                <div class="header-actions">
+                    <button class="header-btn mobile-menu-btn" id="mobile-menu-btn">☰</button>
+                    <button class="btn btn-primary" onclick="openProjectModal()">+ Add Project</button>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-card-info">
+                        <h3 id="total-projects">0</h3>
+                        <p>Total Projects</p>
+                    </div>
+                    <div class="stat-card-icon">📂</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-info">
+                        <h3 id="active-projects">0</h3>
+                        <p>Active</p>
+                    </div>
+                    <div class="stat-card-icon">✅</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-info">
+                        <h3 id="featured-projects">0</h3>
+                        <p>Featured</p>
+                    </div>
+                    <div class="stat-card-icon">⭐</div>
+                </div>
+            </div>
+
+            <!-- Projects Table -->
+            <div class="content-card">
+                <div class="content-card-header">
+                    <h2><span>📂</span> All Projects</h2>
+                    <div class="content-card-actions">
+                        <select id="filter-category" class="filter-select">
+                            <option value="all">All Categories</option>
+                            <option value="web">Web</option>
+                            <option value="mobile">Mobile</option>
+                            <option value="cms">CMS</option>
+                            <option value="ai">AI/ML</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="content-card-body" style="padding: 0;">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Project</th>
+                                <th>Category</th>
+                                <th>Technologies</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="projects-table"></tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Project Modal -->
+    <div class="modal-overlay" id="project-modal">
+        <div class="modal" style="max-width: 700px;">
+            <div class="modal-header">
+                <h2><span>📂</span> <span id="modal-title">Add Project</span></h2>
+                <button class="modal-close" onclick="closeModal('project-modal')">&times;</button>
+            </div>
+            <form id="project-form">
+                <input type="hidden" id="project-id">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Project Title *</label>
+                        <input type="text" id="project-title" required placeholder="My Awesome Project">
+                    </div>
+                    <div class="form-group">
+                        <label>Category *</label>
+                        <select id="project-category" required>
+                            <option value="web">Web Application</option>
+                            <option value="mobile">Mobile App</option>
+                            <option value="cms">CMS/WordPress</option>
+                            <option value="ai">AI/Machine Learning</option>
+                        </select>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Description *</label>
+                        <textarea id="project-description" required placeholder="Describe your project..."></textarea>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Image URL *</label>
+                        <input type="url" id="project-image" required placeholder="https://example.com/image.jpg">
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Technologies (comma separated) *</label>
+                        <input type="text" id="project-tags" required placeholder="React, Node.js, MongoDB">
+                    </div>
+                    <div class="form-group">
+                        <label>Live Demo URL</label>
+                        <input type="url" id="project-link" placeholder="https://project-demo.com">
+                    </div>
+                    <div class="form-group">
+                        <label>GitHub URL</label>
+                        <input type="url" id="project-github" placeholder="https://github.com/user/repo">
+                    </div>
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select id="project-status">
+                            <option value="active">Active</option>
+                            <option value="pending">Pending</option>
+                            <option value="inactive">Inactive</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="display: flex; align-items: center; gap: 12px; padding-top: 25px;">
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="project-featured">
+                            <span class="toggle-slider"></span>
+                        </label>
+                        <span>Featured Project</span>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('project-modal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Project</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast-container"></div>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/admin.js"></script>
+    <script>
+        let allProjects = [];
+
+        function loadProjects(filter = 'all') {
+            allProjects = PortfolioData.getProjects();
+            let projects = filter === 'all' ? allProjects : allProjects.filter(p => p.category === filter);
+            
+            document.getElementById('total-projects').textContent = allProjects.length;
+            document.getElementById('active-projects').textContent = allProjects.filter(p => p.status === 'active').length;
+            document.getElementById('featured-projects').textContent = allProjects.filter(p => p.featured).length;
+            
+            const html = projects.map(p => `
+                <tr>
+                    <td>
+                        <div class="table-item">
+                            <img src="${p.image}" alt="${p.title}" class="table-item-image">
+                            <div class="table-item-info">
+                                <h4>${p.title}</h4>
+                                <p>${p.description.substring(0, 40)}...</p>
+                            </div>
+                        </div>
+                    </td>
+                    <td><span class="status-badge status-featured">${p.category}</span></td>
+                    <td>${p.tags.slice(0, 3).join(', ')}</td>
+                    <td><span class="status-badge status-${p.status}">${p.status}</span></td>
+                    <td>
+                        <div class="table-actions">
+                            <button class="btn-view" onclick="window.open('${p.link}', '_blank')" title="View">👁</button>
+                            <button class="btn-edit" onclick="editProject(${p.id})" title="Edit">✏️</button>
+                            <button class="btn-delete" onclick="deleteProject(${p.id})" title="Delete">🗑️</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+            
+            document.getElementById('projects-table').innerHTML = html || '<tr><td colspan="5" class="empty-state">No projects found</td></tr>';
+        }
+
+        function openProjectModal(id = null) {
+            document.getElementById('project-form').reset();
+            document.getElementById('project-id').value = '';
+            document.getElementById('modal-title').textContent = 'Add Project';
+            openModal('project-modal');
+        }
+
+        function editProject(id) {
+            const project = PortfolioData.getProject(id);
+            if (!project) return;
+            
+            document.getElementById('project-id').value = project.id;
+            document.getElementById('project-title').value = project.title;
+            document.getElementById('project-description').value = project.description;
+            document.getElementById('project-image').value = project.image;
+            document.getElementById('project-tags').value = project.tags.join(', ');
+            document.getElementById('project-category').value = project.category;
+            document.getElementById('project-link').value = project.link || '';
+            document.getElementById('project-github').value = project.github || '';
+            document.getElementById('project-status').value = project.status || 'active';
+            document.getElementById('project-featured').checked = project.featured;
+            document.getElementById('modal-title').textContent = 'Edit Project';
+            
+            openModal('project-modal');
+        }
+
+        function deleteProject(id) {
+            protectedDelete(() => {
+                PortfolioData.deleteProject(id);
+                loadProjects();
+            }, 'project');
+        }
+
+        document.getElementById('project-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const id = document.getElementById('project-id').value;
+            const project = {
+                title: document.getElementById('project-title').value,
+                description: document.getElementById('project-description').value,
+                image: document.getElementById('project-image').value,
+                tags: document.getElementById('project-tags').value.split(',').map(t => t.trim()),
+                category: document.getElementById('project-category').value,
+                link: document.getElementById('project-link').value || '#',
+                github: document.getElementById('project-github').value || '#',
+                status: document.getElementById('project-status').value,
+                featured: document.getElementById('project-featured').checked
+            };
+            
+            protectedSave(() => {
+                if (id) {
+                    PortfolioData.updateProject(id, project);
+                } else {
+                    PortfolioData.addProject(project);
+                }
+                closeModal('project-modal');
+                loadProjects();
+            }, id ? 'Project updated successfully!' : 'Project added successfully!');
+        });
+
+        document.getElementById('filter-category').addEventListener('change', (e) => {
+            loadProjects(e.target.value);
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadProjects();
+            document.getElementById('unread-badge').textContent = PortfolioData.getStats().unreadMessages;
+        });
+    </script>
+</body>
+</html>
